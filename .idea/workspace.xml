@@ -5,14 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0fec540e-a2dc-411e-a01b-4c6adf4b0079" name="Changes" comment="feat:music">
+      <change afterPath="$PROJECT_DIR$/AGENTS.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ATLAS_AUDITORIA_COMPLETA.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/ARCHITECTURE_DECISIONS.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/ATLAS_VISION.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/PROJECT_HISTORY.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/ROADMAP.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/ai/router.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/ai/router.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/dispatcher/dispatcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/dispatcher/dispatcher.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/pytest/test_ai_router.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/pytest/test_ai_router.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/pytest/test_ai_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/pytest/test_ai_service.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/pytest/test_command_validator.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/pytest/test_command_validator.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/pytest/test_fake.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/pytest/test_fake.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/services/ai_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/services/ai_service.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,61 +55,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000003082546516" />
-      <entry key="MS500" value="1.0604575488259649" />
-      <entry key="S2" value="1.795905113404855" />
-      <entry key="S5" value="2.524603088597458" />
-      <entry key="S10" value="3.380383105146399" />
-      <entry key="S30" value="5.110359519619273" />
-      <entry key="S60" value="5.969876275043395" />
-      <entry key="M2" value="6.906366926750157" />
-      <entry key="M5" value="8.72436878221199" />
-      <entry key="M10" value="10.138868287200815" />
-      <entry key="M15" value="10.99335322080605" />
-      <entry key="M30" value="15.17388536073952" />
-      <entry key="H1" value="36.289436477976736" />
-      <entry key="H2" value="90.93590670241537" />
-      <entry key="H4" value="168.4090914069771" />
-      <entry key="D1" value="696.7146211598717" />
-      <entry key="W1" value="2927.011439727415" />
+      <entry key="MS100" value="1.232593296172526" />
+      <entry key="MS500" value="3.046919547781661" />
+      <entry key="S2" value="4.361903743937078" />
+      <entry key="S5" value="4.729972277785225" />
+      <entry key="S10" value="4.954147350033751" />
+      <entry key="S30" value="8.395921251650096" />
+      <entry key="S60" value="13.944275734707476" />
+      <entry key="M2" value="19.866915096130935" />
+      <entry key="M5" value="26.231307417292484" />
+      <entry key="M10" value="29.639772416713974" />
+      <entry key="M15" value="31.24144956014437" />
+      <entry key="M30" value="36.137059928091006" />
+      <entry key="H1" value="57.39329410302431" />
+      <entry key="H2" value="112.00054090394224" />
+      <entry key="H4" value="189.59555357896866" />
+      <entry key="D1" value="718.1861391529893" />
+      <entry key="W1" value="2948.6990451400247" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.7415735490550498E-78" />
-      <entry key="MS500" value="2.806650686199689E-16" />
-      <entry key="S2" value="1.2943361800579764E-4" />
-      <entry key="S5" value="0.02784959195593079" />
-      <entry key="S10" value="0.16688197013437608" />
-      <entry key="S30" value="0.5505580783093694" />
-      <entry key="S60" value="0.7419960096338025" />
-      <entry key="M2" value="0.8613933616673147" />
-      <entry key="M5" value="0.9473145760301287" />
-      <entry key="M10" value="1.0649869838112294" />
-      <entry key="M15" value="1.268186409267329" />
-      <entry key="M30" value="2.794272856574331" />
-      <entry key="H1" value="9.209324451862287" />
-      <entry key="H2" value="22.03017402430972" />
-      <entry key="H4" value="37.05037693506392" />
-      <entry key="D1" value="125.46694523061333" />
-      <entry key="W1" value="494.6709065167791" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="4.49033422533461E-72" />
+      <entry key="S2" value="1.4556925753461376E-18" />
+      <entry key="S5" value="7.332091343266765E-8" />
+      <entry key="S10" value="2.7077834742214455E-4" />
+      <entry key="S30" value="0.06469508847476393" />
+      <entry key="S60" value="0.25435229205794485" />
+      <entry key="M2" value="0.5043343670684488" />
+      <entry key="M5" value="0.7647175142055794" />
+      <entry key="M10" value="0.956858476460989" />
+      <entry key="M15" value="1.180824531728892" />
+      <entry key="M30" value="2.696310781263152" />
+      <entry key="H1" value="9.046453222523018" />
+      <entry key="H2" value="21.834498020884862" />
+      <entry key="H4" value="36.88546584004562" />
+      <entry key="D1" value="125.3736966561975" />
+      <entry key="W1" value="494.61836899557795" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.362767042172854E-5" />
-      <entry key="MS500" value="0.14687646328662354" />
-      <entry key="S2" value="1.2271416197950262" />
-      <entry key="S5" value="2.2323573462022113" />
-      <entry key="S10" value="3.3170206830795763" />
-      <entry key="S30" value="5.519762323685991" />
-      <entry key="S60" value="6.624016368535112" />
-      <entry key="M2" value="7.717999209940794" />
-      <entry key="M5" value="9.649881522330697" />
-      <entry key="M10" value="11.192411498836075" />
-      <entry key="M15" value="12.253531368757942" />
-      <entry key="M30" value="17.96210699375062" />
-      <entry key="H1" value="45.49026767872782" />
-      <entry key="H2" value="112.95544565233199" />
-      <entry key="H4" value="205.4500017784905" />
-      <entry key="D1" value="822.1757920072869" />
-      <entry key="W1" value="3421.679139427319" />
+      <entry key="MS100" value="1.1839344339626836" />
+      <entry key="MS500" value="3.0244971724036316" />
+      <entry key="S2" value="4.354005772383146" />
+      <entry key="S5" value="4.72655552285305" />
+      <entry key="S10" value="4.952251691103828" />
+      <entry key="S30" value="8.442897043705505" />
+      <entry key="S60" value="14.167508071245056" />
+      <entry key="M2" value="20.34139198121869" />
+      <entry key="M5" value="26.97805788209951" />
+      <entry key="M10" value="30.586149355485517" />
+      <entry key="M15" value="32.414680626570856" />
+      <entry key="M30" value="38.827461247929605" />
+      <entry key="H1" value="66.43136859123801" />
+      <entry key="H2" value="133.82448034161547" />
+      <entry key="H4" value="226.47158597358964" />
+      <entry key="D1" value="843.5540642102318" />
+      <entry key="W1" value="3443.314207443872" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -125,58 +124,58 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "JavaScript Debug.index.html.executor": "Run",
-    "JavaScript Debug.login.html (1).executor": "Run",
-    "JavaScript Debug.login.html.executor": "Run",
-    "JavaScript Debug.teste_atlas imterface.html.executor": "Run",
-    "JavaScript Debug.teste_atlas_imterface.html.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Node.js.api.js.executor": "Run",
-    "Node.js.auth.js.executor": "Run",
-    "Node.js.script.js.executor": "Run",
-    "Python tests.Python tests for backend.app.pytest.test_ai_integration.test_ai_integration.executor": "Run",
-    "Python tests.Python tests for backend.app.pytest.test_ai_router.test_ai_router.executor": "Run",
-    "Python tests.Python tests for backend.app.pytest.test_ai_service.test_ai_service.executor": "Run",
-    "Python tests.Python tests for backend.app.pytest.test_command_validator.test_buscar_musica.executor": "Run",
-    "Python tests.Python tests for backend.app.pytest.test_command_validator.test_parar_musica.executor": "Run",
-    "Python tests.Python tests for backend.app.pytest.test_command_validator.test_tocar_musica.executor": "Run",
-    "Python tests.Python tests for backend.app.pytest.test_fake.test_fake_provider.executor": "Run",
-    "Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_criar_snapshot.executor": "Run",
-    "Python tests.Python tests in test_ai_integration.py.executor": "Run",
-    "Python.connection.executor": "Run",
-    "Python.interpreter.executor": "Run",
-    "Python.parser.executor": "Run",
-    "Python.prompts.executor": "Run",
-    "Python.router.executor": "Run",
-    "Python.test_ai_integration.executor": "Run",
-    "Python.teste_command.executor": "Run",
-    "Python.teste_provide_youtube.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "integrando-ia",
-    "javascript.preferred.runtime.type.id": "node",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "C:/Users/isaia/PycharmProjects/ATLAS0.1",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;JavaScript Debug.index.html.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.login.html (1).executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.login.html.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.teste_atlas imterface.html.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.teste_atlas_imterface.html.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Node.js.api.js.executor&quot;: &quot;Run&quot;,
+    &quot;Node.js.auth.js.executor&quot;: &quot;Run&quot;,
+    &quot;Node.js.script.js.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_ai_integration.test_ai_integration.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_ai_router.test_ai_router.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_ai_service.test_ai_service.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_command_validator.test_buscar_musica.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_command_validator.test_parar_musica.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_command_validator.test_tocar_musica.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_fake.test_fake_provider.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_criar_snapshot.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests in test_ai_integration.py.executor&quot;: &quot;Run&quot;,
+    &quot;Python.connection.executor&quot;: &quot;Run&quot;,
+    &quot;Python.interpreter.executor&quot;: &quot;Run&quot;,
+    &quot;Python.parser.executor&quot;: &quot;Run&quot;,
+    &quot;Python.prompts.executor&quot;: &quot;Run&quot;,
+    &quot;Python.router.executor&quot;: &quot;Run&quot;,
+    &quot;Python.test_ai_integration.executor&quot;: &quot;Run&quot;,
+    &quot;Python.teste_command.executor&quot;: &quot;Run&quot;,
+    &quot;Python.teste_provide_youtube.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;integrando-ia&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/isaia/PycharmProjects/ATLAS0.1&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\isaia\PycharmProjects\ATLAS\frontend\img" />
@@ -317,7 +316,9 @@
       <workItem from="1795644987051" duration="12775000" />
       <workItem from="1795743860995" duration="310000" />
       <workItem from="1795745103853" duration="2154000" />
-      <workItem from="1795835254953" duration="6118000" />
+      <workItem from="1795835254953" duration="10450000" />
+      <workItem from="1795913665572" duration="4024000" />
+      <workItem from="1795953983839" duration="8570000" />
     </task>
     <task id="LOCAL-00001" summary="remider completo">
       <option name="closed" value="true" />
@@ -391,7 +392,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795749252690</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="feat:music">
+      <option name="closed" value="true" />
+      <created>1795843723995</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1795843723995</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
