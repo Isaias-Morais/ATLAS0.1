@@ -294,7 +294,7 @@ Caminho-base do repositório: `C:\Users\isaia\PycharmProjects\ATLAS0.1`.
 - `backend/app/pytest/test_parse_conversation.py`
 - `backend/app/pytest/test_prompt_builder.py`
 - `backend/app/pytest/test_fake.py`
-- `backend/app/pytest/teste_command.py`
+- `backend/app/pytest/test_command_routes.py`
 - `backend/app/pytest/teste_provide_youtube.py`
 
 ## 14. Plano de preparação da documentação permanente para o OpenCode

@@ -4,14 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0fec540e-a2dc-411e-a01b-4c6adf4b0079" name="Changes" comment="feat:music">
-      <change afterPath="$PROJECT_DIR$/AGENTS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ATLAS_AUDITORIA_COMPLETA.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/ARCHITECTURE_DECISIONS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/ATLAS_VISION.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/PROJECT_HISTORY.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/ROADMAP.md" afterDir="false" />
+    <list default="true" id="0fec540e-a2dc-411e-a01b-4c6adf4b0079" name="Changes" comment="docs: add Atlas project documentation and development guidelines">
+      <change afterPath="$PROJECT_DIR$/CONTRATO_IA.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/app/pytest/test_command_routes.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ATLAS_AUDITORIA_COMPLETA.md" beforeDir="false" afterPath="$PROJECT_DIR$/ATLAS_AUDITORIA_COMPLETA.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/ai/prompt_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/ai/prompt_builder.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/core/dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/interpreter/interpreter.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/interpreter/interpreter.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/pytest/test_ai_integration.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/pytest/test_ai_integration.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/pytest/test_ai_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/pytest/test_ai_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/pytest/teste_command.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/routes/command_routes.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/routes/command_routes.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/services/ai_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/services/ai_service.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,61 +60,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.232593296172526" />
-      <entry key="MS500" value="3.046919547781661" />
-      <entry key="S2" value="4.361903743937078" />
-      <entry key="S5" value="4.729972277785225" />
-      <entry key="S10" value="4.954147350033751" />
-      <entry key="S30" value="8.395921251650096" />
-      <entry key="S60" value="13.944275734707476" />
-      <entry key="M2" value="19.866915096130935" />
-      <entry key="M5" value="26.231307417292484" />
-      <entry key="M10" value="29.639772416713974" />
-      <entry key="M15" value="31.24144956014437" />
-      <entry key="M30" value="36.137059928091006" />
-      <entry key="H1" value="57.39329410302431" />
-      <entry key="H2" value="112.00054090394224" />
-      <entry key="H4" value="189.59555357896866" />
-      <entry key="D1" value="718.1861391529893" />
-      <entry key="W1" value="2948.6990451400247" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0000000000592388" />
+      <entry key="M2" value="1.0000467915640603" />
+      <entry key="M5" value="1.1628042682975566" />
+      <entry key="M10" value="3.5469774745194185" />
+      <entry key="M15" value="7.63760617456786" />
+      <entry key="M30" value="19.924640548746595" />
+      <entry key="H1" value="35.58304796941179" />
+      <entry key="H2" value="53.545624378273125" />
+      <entry key="H4" value="91.20239654129111" />
+      <entry key="D1" value="600.7009629919879" />
+      <entry key="W1" value="2914.4211112537223" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.49033422533461E-72" />
-      <entry key="S2" value="1.4556925753461376E-18" />
-      <entry key="S5" value="7.332091343266765E-8" />
-      <entry key="S10" value="2.7077834742214455E-4" />
-      <entry key="S30" value="0.06469508847476393" />
-      <entry key="S60" value="0.25435229205794485" />
-      <entry key="M2" value="0.5043343670684488" />
-      <entry key="M5" value="0.7647175142055794" />
-      <entry key="M10" value="0.956858476460989" />
-      <entry key="M15" value="1.180824531728892" />
-      <entry key="M30" value="2.696310781263152" />
-      <entry key="H1" value="9.046453222523018" />
-      <entry key="H2" value="21.834498020884862" />
-      <entry key="H4" value="36.88546584004562" />
-      <entry key="D1" value="125.3736966561975" />
-      <entry key="W1" value="494.61836899557795" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="6.412978912999112E-281" />
+      <entry key="S10" value="8.008107712187124E-141" />
+      <entry key="S30" value="2.0006756958430406E-47" />
+      <entry key="S60" value="4.4747503731216115E-24" />
+      <entry key="M2" value="2.1748717197504543E-12" />
+      <entry key="M5" value="3.1530843270015913E-5" />
+      <entry key="M10" value="0.010792220540872801" />
+      <entry key="M15" value="0.08073843908188388" />
+      <entry key="M30" value="0.6255466283603095" />
+      <entry key="H1" value="1.8383307617358766" />
+      <entry key="H2" value="4.262654962406886" />
+      <entry key="H4" value="11.624454530329839" />
+      <entry key="D1" value="102.765421123511" />
+      <entry key="W1" value="488.54251583286066" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.1839344339626836" />
-      <entry key="MS500" value="3.0244971724036316" />
-      <entry key="S2" value="4.354005772383146" />
-      <entry key="S5" value="4.72655552285305" />
-      <entry key="S10" value="4.952251691103828" />
-      <entry key="S30" value="8.442897043705505" />
-      <entry key="S60" value="14.167508071245056" />
-      <entry key="M2" value="20.34139198121869" />
-      <entry key="M5" value="26.97805788209951" />
-      <entry key="M10" value="30.586149355485517" />
-      <entry key="M15" value="32.414680626570856" />
-      <entry key="M30" value="38.827461247929605" />
-      <entry key="H1" value="66.43136859123801" />
-      <entry key="H2" value="133.82448034161547" />
-      <entry key="H4" value="226.47158597358964" />
-      <entry key="D1" value="843.5540642102318" />
-      <entry key="W1" value="3443.314207443872" />
+      <entry key="MS100" value="0.5946035575013605" />
+      <entry key="MS500" value="0.9012504626108302" />
+      <entry key="S2" value="0.9743418912017071" />
+      <entry key="S5" value="0.989656656415207" />
+      <entry key="S10" value="0.9948148855014217" />
+      <entry key="S30" value="0.9982686325973925" />
+      <entry key="S60" value="0.9991339413290709" />
+      <entry key="M2" value="0.999613667355228" />
+      <entry key="M5" value="1.162655842586253" />
+      <entry key="M10" value="3.5574819370442268" />
+      <entry key="M15" value="7.717537639318426" />
+      <entry key="M30" value="20.547567742125366" />
+      <entry key="H1" value="37.4176757079339" />
+      <entry key="H2" value="57.80457753346923" />
+      <entry key="H4" value="102.82289425233526" />
+      <entry key="D1" value="703.4615152036906" />
+      <entry key="W1" value="3402.9604388303014" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -135,10 +140,14 @@
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;Node.js.api.js.executor&quot;: &quot;Run&quot;,
     &quot;Node.js.auth.js.executor&quot;: &quot;Run&quot;,
+    &quot;Node.js.login.js.executor&quot;: &quot;Run&quot;,
     &quot;Node.js.script.js.executor&quot;: &quot;Run&quot;,
     &quot;Python tests.Python tests for backend.app.pytest.test_ai_integration.test_ai_integration.executor&quot;: &quot;Run&quot;,
     &quot;Python tests.Python tests for backend.app.pytest.test_ai_router.test_ai_router.executor&quot;: &quot;Run&quot;,
     &quot;Python tests.Python tests for backend.app.pytest.test_ai_service.test_ai_service.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_command_routes.test_command_action_without_command.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_command_routes.test_command_validator_rejects_command.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for backend.app.pytest.test_command_routes.test_interpreter_priority_over_ai.executor&quot;: &quot;Run&quot;,
     &quot;Python tests.Python tests for backend.app.pytest.test_command_validator.test_buscar_musica.executor&quot;: &quot;Run&quot;,
     &quot;Python tests.Python tests for backend.app.pytest.test_command_validator.test_parar_musica.executor&quot;: &quot;Run&quot;,
     &quot;Python tests.Python tests for backend.app.pytest.test_command_validator.test_tocar_musica.executor&quot;: &quot;Run&quot;,
@@ -188,14 +197,8 @@
       <recent name="C:\Users\isaia\PycharmProjects\ATLAS" />
     </key>
   </component>
-  <component name="RunManager" selected="JavaScript Debug.login.html (1)">
-    <configuration name="login.html (1)" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63343/ATLAS0.1/frontend/login.html" useBuiltInWebServerPort="true">
-      <method v="2" />
-    </configuration>
-    <configuration name="login.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63342/ATLAS/frontend/login.html" useBuiltInWebServerPort="true">
-      <method v="2" />
-    </configuration>
-    <configuration name="Python tests for backend.app.pytest.test_ai_router.test_ai_router" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_hash_muda_quando_documento_e_alterado">
+    <configuration name="Python tests for backend.app.pytest.test_prompt_builder.test_criar_snapshot" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="ATLAS" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -209,11 +212,11 @@
       <option name="RUN_TOOL" value="" />
       <option name="RUN_AS_SCRIPT" value="" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;backend.app.pytest.test_ai_router.test_ai_router&quot;" />
+      <option name="_new_target" value="&quot;backend.app.pytest.test_prompt_builder.test_criar_snapshot&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests for backend.app.pytest.test_ai_service.test_ai_service" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="Python tests for backend.app.pytest.test_prompt_builder.test_hash_muda_quando_documento_e_alterado" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="ATLAS" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -227,11 +230,11 @@
       <option name="RUN_TOOL" value="" />
       <option name="RUN_AS_SCRIPT" value="" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;backend.app.pytest.test_ai_service.test_ai_service&quot;" />
+      <option name="_new_target" value="&quot;backend.app.pytest.test_prompt_builder.test_hash_muda_quando_documento_e_alterado&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests for backend.app.pytest.test_fake.test_fake_provider" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="Python tests for backend.app.pytest.test_prompt_builder.test_snapshot_contem_os_dois_documentos" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="ATLAS" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -245,21 +248,60 @@
       <option name="RUN_TOOL" value="" />
       <option name="RUN_AS_SCRIPT" value="" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;backend.app.pytest.test_fake.test_fake_provider&quot;" />
+      <option name="_new_target" value="&quot;backend.app.pytest.test_prompt_builder.test_snapshot_contem_os_dois_documentos&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Python tests for backend.app.pytest.test_prompt_builder.test_snapshot_e_imutavel" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+      <module name="ATLAS" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;backend.app.pytest.test_prompt_builder.test_snapshot_e_imutavel&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Python tests for backend.app.pytest.test_prompt_builder.test_snapshot_mantem_mesmo_hash" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+      <module name="ATLAS" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;backend.app.pytest.test_prompt_builder.test_snapshot_mantem_mesmo_hash&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JavaScript Debug.login.html (1)" />
-        <item itemvalue="JavaScript Debug.login.html" />
+        <item itemvalue="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_hash_muda_quando_documento_e_alterado" />
+        <item itemvalue="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_snapshot_e_imutavel" />
+        <item itemvalue="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_snapshot_mantem_mesmo_hash" />
+        <item itemvalue="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_snapshot_contem_os_dois_documentos" />
+        <item itemvalue="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_criar_snapshot" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-9e1d95ea72ba-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.329" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.202" />
       </set>
     </attachedChunks>
   </component>
@@ -318,7 +360,7 @@
       <workItem from="1795745103853" duration="2154000" />
       <workItem from="1795835254953" duration="10450000" />
       <workItem from="1795913665572" duration="4024000" />
-      <workItem from="1795953983839" duration="8570000" />
+      <workItem from="1795953983839" duration="31130000" />
     </task>
     <task id="LOCAL-00001" summary="remider completo">
       <option name="closed" value="true" />
@@ -400,7 +442,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795843723995</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="docs: add Atlas project documentation and development guidelines">
+      <option name="closed" value="true" />
+      <created>1795963694243</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1795963694243</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -436,7 +486,8 @@
     <MESSAGE value="comecando integracao com &#10;IA" />
     <MESSAGE value="feat:atualizando requirements" />
     <MESSAGE value="feat:music" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat:music" />
+    <MESSAGE value="docs: add Atlas project documentation and development guidelines" />
+    <option name="LAST_COMMIT_MESSAGE" value="docs: add Atlas project documentation and development guidelines" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -450,7 +501,7 @@
     </breakpoint-manager>
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/ATLAS0_1$.coverage" NAME=" Coverage Results" MODIFIED="1795841263291" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/ATLAS0_1$.coverage" NAME=" Coverage Results" MODIFIED="1796006194045" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/ATLAS0_1$test_ai_integration.coverage" NAME="test_ai_integration Coverage Results" MODIFIED="1795657758036" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/app/pytest" />
     <SUITE FILE_PATH="coverage/ATLAS0_1$teste_command.coverage" NAME="teste_command Coverage Results" MODIFIED="1789256684325" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/backend/app" />
   </component>

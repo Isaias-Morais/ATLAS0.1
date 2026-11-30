@@ -13,8 +13,17 @@ class AIService:
         self.prompt_builder = prompt_builder
 
     async def generate(self, prompt: str):
-        # Envia o prompt para a IA e aguarda a resposta em texto puro
-        respostar_bruta = await self.provider.generate(prompt)
+        # Cria um snapshot imutável das instruções do agente antes de chamar o provider
+        snapshot = self.prompt_builder.create_snapshot()
+
+        # Combina as instruções do snapshot com a mensagem do usuário
+        prompt_completo = (
+            f"Instruções do Atlas:\n\n{snapshot.instructions}\n\n"
+            f"Mensagem do usuário:\n\n{prompt}"
+        )
+
+        # Envia o prompt completo para a IA e aguarda a resposta em texto puro
+        respostar_bruta = await self.provider.generate(prompt_completo)
 
         # Converte/interpreta a resposta bruta para o formato esperado pelo sistema
         intepretacao = self.paser.parse(respostar_bruta)
