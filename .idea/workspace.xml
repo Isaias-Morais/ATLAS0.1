@@ -5,18 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0fec540e-a2dc-411e-a01b-4c6adf4b0079" name="Changes" comment="docs: add Atlas project documentation and development guidelines">
-      <change afterPath="$PROJECT_DIR$/CONTRATO_IA.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/pytest/test_command_routes.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ATLAS_AUDITORIA_COMPLETA.md" beforeDir="false" afterPath="$PROJECT_DIR$/ATLAS_AUDITORIA_COMPLETA.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/ai/prompt_builder.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/ai/prompt_builder.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/app/core/dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/dependencies.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/interpreter/interpreter.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/interpreter/interpreter.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/pytest/test_ai_integration.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/pytest/test_ai_integration.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/pytest/test_ai_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/pytest/test_ai_service.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/pytest/teste_command.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/routes/command_routes.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/routes/command_routes.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/services/ai_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/services/ai_service.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -301,7 +291,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.202" />
+        <option value="bundled-python-sdk-9e1d95ea72ba-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.329" />
       </set>
     </attachedChunks>
   </component>
@@ -361,6 +351,7 @@
       <workItem from="1795835254953" duration="10450000" />
       <workItem from="1795913665572" duration="4024000" />
       <workItem from="1795953983839" duration="31130000" />
+      <workItem from="1796093267544" duration="1549000" />
     </task>
     <task id="LOCAL-00001" summary="remider completo">
       <option name="closed" value="true" />
