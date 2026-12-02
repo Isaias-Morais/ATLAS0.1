@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0fec540e-a2dc-411e-a01b-4c6adf4b0079" name="Changes" comment="docs: add Atlas project documentation and development guidelines">
+    <list default="true" id="0fec540e-a2dc-411e-a01b-4c6adf4b0079" name="Changes" comment="atualizacao do prompt_builder">
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/core/dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AGENTS.md" beforeDir="false" afterPath="$PROJECT_DIR$/AGENTS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/ai/providers/gemini.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/ai/providers/gemini.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/config/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/config/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/database/connection.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/database/connection.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,61 +54,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0000000000592388" />
-      <entry key="M2" value="1.0000467915640603" />
-      <entry key="M5" value="1.1628042682975566" />
-      <entry key="M10" value="3.5469774745194185" />
-      <entry key="M15" value="7.63760617456786" />
-      <entry key="M30" value="19.924640548746595" />
-      <entry key="H1" value="35.58304796941179" />
-      <entry key="H2" value="53.545624378273125" />
-      <entry key="H4" value="91.20239654129111" />
-      <entry key="D1" value="600.7009629919879" />
-      <entry key="W1" value="2914.4211112537223" />
+      <entry key="MS100" value="1.1694101219093183" />
+      <entry key="MS500" value="2.1224431891148825" />
+      <entry key="S2" value="2.7226407734944993" />
+      <entry key="S5" value="2.8833219883916295" />
+      <entry key="S10" value="2.9406566943611248" />
+      <entry key="S30" value="2.9799910112652057" />
+      <entry key="S60" value="2.989966721362861" />
+      <entry key="M2" value="2.9950812642957003" />
+      <entry key="M5" value="3.0966020750460377" />
+      <entry key="M10" value="4.107243861633638" />
+      <entry key="M15" value="5.920647575513883" />
+      <entry key="M30" value="13.941865315600579" />
+      <entry key="H1" value="30.092932764222862" />
+      <entry key="H2" value="52.26824022146544" />
+      <entry key="H4" value="92.32591137087925" />
+      <entry key="D1" value="600.6318535227979" />
+      <entry key="W1" value="2919.2896734535557" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="6.412978912999112E-281" />
-      <entry key="S10" value="8.008107712187124E-141" />
-      <entry key="S30" value="2.0006756958430406E-47" />
-      <entry key="S60" value="4.4747503731216115E-24" />
-      <entry key="M2" value="2.1748717197504543E-12" />
-      <entry key="M5" value="3.1530843270015913E-5" />
-      <entry key="M10" value="0.010792220540872801" />
-      <entry key="M15" value="0.08073843908188388" />
-      <entry key="M30" value="0.6255466283603095" />
-      <entry key="H1" value="1.8383307617358766" />
-      <entry key="H2" value="4.262654962406886" />
-      <entry key="H4" value="11.624454530329839" />
-      <entry key="D1" value="102.765421123511" />
-      <entry key="W1" value="488.54251583286066" />
+      <entry key="S2" value="1.4798643974390138E-302" />
+      <entry key="S5" value="3.6495327970582605E-121" />
+      <entry key="S10" value="1.2872644298709917E-60" />
+      <entry key="S30" value="3.150584548407203E-20" />
+      <entry key="S60" value="3.9646199526782024E-10" />
+      <entry key="M2" value="4.4511178626882655E-5" />
+      <entry key="M5" value="0.04772458502400753" />
+      <entry key="M10" value="0.48871597265633643" />
+      <entry key="M15" value="1.0668315172346845" />
+      <entry key="M30" value="2.476451291356007" />
+      <entry key="H1" value="4.361729925067187" />
+      <entry key="H2" value="7.212959905090772" />
+      <entry key="H4" value="14.441683946691061" />
+      <entry key="D1" value="104.97740867397208" />
+      <entry key="W1" value="491.6708430483411" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.5946035575013605" />
-      <entry key="MS500" value="0.9012504626108302" />
-      <entry key="S2" value="0.9743418912017071" />
-      <entry key="S5" value="0.989656656415207" />
-      <entry key="S10" value="0.9948148855014217" />
-      <entry key="S30" value="0.9982686325973925" />
-      <entry key="S60" value="0.9991339413290709" />
-      <entry key="M2" value="0.999613667355228" />
-      <entry key="M5" value="1.162655842586253" />
-      <entry key="M10" value="3.5574819370442268" />
-      <entry key="M15" value="7.717537639318426" />
-      <entry key="M30" value="20.547567742125366" />
-      <entry key="H1" value="37.4176757079339" />
-      <entry key="H2" value="57.80457753346923" />
-      <entry key="H4" value="102.82289425233526" />
-      <entry key="D1" value="703.4615152036906" />
-      <entry key="W1" value="3402.9604388303014" />
+      <entry key="MS100" value="1.1440936375287503" />
+      <entry key="MS500" value="2.1114871843329097" />
+      <entry key="S2" value="2.7189341912375653" />
+      <entry key="S5" value="2.8817346727207642" />
+      <entry key="S10" value="2.9398443163457038" />
+      <entry key="S30" value="2.9797159334616468" />
+      <entry key="S60" value="2.9898286391919777" />
+      <entry key="M2" value="2.9950556971499225" />
+      <entry key="M5" value="3.1439507547451035" />
+      <entry key="M10" value="4.594209915683737" />
+      <entry key="M15" value="6.984925489665342" />
+      <entry key="M30" value="16.414911346512305" />
+      <entry key="H1" value="34.450746534368584" />
+      <entry key="H2" value="59.47732256010941" />
+      <entry key="H4" value="106.7635689047559" />
+      <entry key="D1" value="705.6044032436968" />
+      <entry key="W1" value="3410.9573232457833" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -187,23 +191,8 @@
       <recent name="C:\Users\isaia\PycharmProjects\ATLAS" />
     </key>
   </component>
-  <component name="RunManager" selected="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_hash_muda_quando_documento_e_alterado">
-    <configuration name="Python tests for backend.app.pytest.test_prompt_builder.test_criar_snapshot" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
-      <module name="ATLAS" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;backend.app.pytest.test_prompt_builder.test_criar_snapshot&quot;" />
-      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+  <component name="RunManager" selected="JavaScript Debug.login.html">
+    <configuration name="login.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63343/ATLAS0.1/frontend/login.html" useBuiltInWebServerPort="true">
       <method v="2" />
     </configuration>
     <configuration name="Python tests for backend.app.pytest.test_prompt_builder.test_hash_muda_quando_documento_e_alterado" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
@@ -280,18 +269,14 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_hash_muda_quando_documento_e_alterado" />
-        <item itemvalue="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_snapshot_e_imutavel" />
-        <item itemvalue="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_snapshot_mantem_mesmo_hash" />
-        <item itemvalue="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_snapshot_contem_os_dois_documentos" />
-        <item itemvalue="Python tests.Python tests for backend.app.pytest.test_prompt_builder.test_criar_snapshot" />
+        <item itemvalue="JavaScript Debug.login.html" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-9e1d95ea72ba-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.329" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.202" />
       </set>
     </attachedChunks>
   </component>
@@ -351,7 +336,8 @@
       <workItem from="1795835254953" duration="10450000" />
       <workItem from="1795913665572" duration="4024000" />
       <workItem from="1795953983839" duration="31130000" />
-      <workItem from="1796093267544" duration="1549000" />
+      <workItem from="1796093267544" duration="1877000" />
+      <workItem from="1796167520472" duration="2545000" />
     </task>
     <task id="LOCAL-00001" summary="remider completo">
       <option name="closed" value="true" />
@@ -441,7 +427,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795963694243</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="atualizacao do prompt_builder">
+      <option name="closed" value="true" />
+      <created>1796096071877</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1796096071877</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -478,7 +472,8 @@
     <MESSAGE value="feat:atualizando requirements" />
     <MESSAGE value="feat:music" />
     <MESSAGE value="docs: add Atlas project documentation and development guidelines" />
-    <option name="LAST_COMMIT_MESSAGE" value="docs: add Atlas project documentation and development guidelines" />
+    <MESSAGE value="atualizacao do prompt_builder" />
+    <option name="LAST_COMMIT_MESSAGE" value="atualizacao do prompt_builder" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

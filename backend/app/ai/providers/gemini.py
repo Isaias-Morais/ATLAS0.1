@@ -1,9 +1,5 @@
 import os
-from dotenv import load_dotenv
-
-# Carrega as variáveis do arquivo .env (como a chave da API)
-load_dotenv()
-
+from backend.app.config.config import GEMINI_API_KEY
 from google import genai
 from backend.app.ai.providers.base import BaseAIProvider
 
@@ -14,7 +10,7 @@ class GeminiAIProvider(BaseAIProvider):
     # Prepara a conexão assim que a classe é criada
     def __init__(self):
         # Pega a chave da API salva nas variáveis de ambiente
-        api_key = os.getenv("GEMINI_API_KEY")
+        api_key = GEMINI_API_KEY
 
         # Para tudo e avisa se a chave não existir
         if not api_key:
