@@ -21,12 +21,19 @@ def _ensure_user_ownership(user_id: int, current_user_id: int) -> None:
         )
 
 
+def _normalize_user_inputs(name: str, email: str) -> tuple[str, str]:
+    """Normaliza nome e e-mail na camada de serviço (defesa em profundidade além do schema)."""
+    return name.strip(), email.strip().lower()
+
+
 def create_user_service(
     db: Session,
     name: str,
     email: str,
     password: str
 ):
+    name, email = _normalize_user_inputs(name, email)
+
     if get_user_by_email(db, email) is not None:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -86,6 +93,7 @@ def update_user_service(
         email: str
 ):
     _ensure_user_ownership(user_id, current_user_id)
+    name, email = _normalize_user_inputs(name, email)
 
     user = get_user_by_id(db, user_id)
 

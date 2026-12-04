@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta - Atlas</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+<!-- Tela de cadastro: valida senha forte no cliente e envia para POST /users/ via js/register.js -> js/auth.js -->
+<main class="login-container">
+    <section class="login-card" aria-labelledby="register-title">
+        <h1 id="register-title">Atlas</h1>
+        <p>Crie sua conta para acessar o assistente pessoal.</p>
+
+        <!-- Banners de feedback sem uso de alert() -->
+        <div id="register-error" class="error-banner" role="alert" hidden></div>
+        <div id="register-success" class="success-banner" role="status" hidden></div>
+
+        <form id="register-form" class="login-form">
+            <label for="name">Nome</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Digite seu nome"
+                autocomplete="name"
+                required
+            >
+
+            <label for="email">E-mail</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Digite seu e-mail"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Senha</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Crie uma senha forte"
+                autocomplete="new-password"
+                required
+            >
+
+            <!-- Lista atualizada em tempo real por js/register.js (alinhada a backend/app/schemas/user_schema.py) -->
+            <ul id="password-rules" class="password-rules" aria-live="polite">
+                <li data-rule="minLength" class="rule--invalid">Mínimo de 8 caracteres</li>
+                <li data-rule="hasUpper" class="rule--invalid">Pelo menos 1 letra maiúscula (A-Z)</li>
+                <li data-rule="hasLower" class="rule--invalid">Pelo menos 1 letra minúscula (a-z)</li>
+                <li data-rule="hasNumber" class="rule--invalid">Pelo menos 1 número (0-9)</li>
+                <li data-rule="hasSpecial" class="rule--invalid">Pelo menos 1 caractere especial (ex.: !@#$%)</li>
+            </ul>
+
+            <label for="confirm-password">Confirmar senha</label>
+            <input
+                type="password"
+                id="confirm-password"
+                placeholder="Repita sua senha"
+                autocomplete="new-password"
+                required
+            >
+
+            <button id="register-submit-button" type="submit">Criar conta</button>
+        </form>
+
+        <p class="auth-switch">
+            Já tem uma conta? <a href="./login.html">Entrar</a>
+        </p>
+    </section>
+</main>
+
+<script type="module" src="./js/register.js"></script>
+
+</body>
+</html>

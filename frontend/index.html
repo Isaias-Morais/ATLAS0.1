@@ -2,109 +2,117 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-
-    <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atlas</title>
 
+    <!-- API do Player do YouTube: carregada antes dos módulos para inicializar o player de música -->
     <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- Ponto de entrada único do frontend: orquestra sessão, chat, voz, lembretes e música -->
     <script type="module" src="./js/script.js"></script>
 
-    <link
-            rel="stylesheet"
-            href="./css/style.css"
-    >
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
 
+<!-- Cabeçalho: marca, ações de sessão/conversa e relógio ao vivo (atualizado em js/script.js) -->
 <header class="header">
     <div class="header__brand">
         <h1>ATLAS</h1>
     </div>
 
-    <div class="header__datetime">
-        <time id="current-time">00:00</time>
-        <p id="current-date">Data</p>
+    <div class="header__actions">
+        <button id="new-conversation-button" class="btn btn--secondary" type="button">
+            Nova conversa
+        </button>
+        <button id="logout-button" class="btn btn--secondary" type="button">
+            Sair
+        </button>
     </div>
 
+    <div class="header__datetime">
+        <time id="current-time">00:00</time>
+        <p id="current-date">--</p>
     </div>
 </header>
 
-
 <main class="main">
 
+    <!-- Destaque do assistente: mantém #assistant-message sincronizado com a última resposta do Atlas -->
     <section class="assistant">
-
         <img
-                src="./img/circuloIA.png"
-                width="200"
-                height="200"
-                alt="Interface visual do Atlas"
+            src="./img/circuloIA.png"
+            width="200"
+            height="200"
+            alt="Interface visual do Atlas"
         >
 
-        <p id="assistant-message">
-            Como posso ajudar?
-        </p>
+        <p id="assistant-message">Como posso ajudar?</p>
     </section>
 
+    <!-- Seção de conversa por texto: renderização segura via textContent em js/script.js -->
+    <section class="chat-section" aria-label="Conversa com o Atlas">
+        <div id="chat-history" class="chat-history" role="log" aria-live="polite"></div>
 
+        <p id="status-indicator" class="status-indicator" aria-live="polite" hidden>
+            Atlas está processando...
+        </p>
+
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+        <form id="chat-form" class="chat-form">
+            <label for="message-input" class="sr-only">Mensagem para o Atlas</label>
+            <input
+                id="message-input"
+                type="text"
+                placeholder="Digite um comando ou mensagem para o Atlas..."
+                autocomplete="off"
+                required
+            >
+            <button id="send-button" type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <!-- Controle de voz (Web Speech API): conectado em js/voice.js -->
     <section class="voice-control">
         <button id="listen-button" type="button">
             Pronto para ouvir
         </button>
     </section>
 
-
+    <!-- Dashboard de cards: para adicionar novos módulos visuais, crie um <article class="card"> aqui -->
     <section class="dashboard">
 
         <article class="card card--reminders">
             <h3>Lembretes</h3>
 
-            <p id="reminder-text">
-                Nenhum lembrete
-            </p>
+            <p id="reminder-text">Nenhum lembrete</p>
+            <time id="reminder-time">--</time>
 
-            <time id="reminder-time">
-                --
-            </time>
+            <ul id="reminders-list" class="reminders-list"></ul>
         </article>
-
 
         <article class="card card--music">
             <h3>Música</h3>
 
-                <div id="music-player">
-                    <div id="youtube-player"></div>
-                </div>
-
-            </article>
-
+            <div id="music-player">
+                <div id="youtube-player"></div>
+            </div>
         </article>
 
-
+        <!-- Placeholder planejado para versão futura (ATLAS): card de Alarme ainda não possui rotas ou serviço no backend ATLAS0.1. -->
         <article class="card card--alarm">
             <h3>Alarme</h3>
 
-            <p id="next-alarm">
-                Nenhum alarme
-            </p>
-
-            <time id="alarm-time">
-                --
-            </time>
+            <p id="next-alarm">Nenhum alarme</p>
+            <time id="alarm-time">--</time>
         </article>
 
     </section>
 
 </main>
 
-
-<footer class="footer">
-</footer>
+<footer class="footer"></footer>
 
 </body>
 </html>

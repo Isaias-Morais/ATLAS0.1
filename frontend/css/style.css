@@ -1,5 +1,9 @@
-css{@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');}
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
 
+/* =========================
+   TEMA BASE E RESET
+   Altere paleta/tipografia do Atlas aqui.
+========================= */
 
 * {
     margin: 0;
@@ -7,65 +11,107 @@ css{@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 body {
     font-family: 'Rajdhani', sans-serif;
     background-color: #07131F;
     color: #FFFFFF;
-
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
 /* =========================
-   HEADER
+   HEADER E AÇÕES DE SESSÃO
 ========================= */
 
 .header {
-    position: relative;
+    width: 100%;
+    padding: 20px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
 }
 
-.header h1 {
-    position: absolute;
-    top: 20px;
-    left: 20px;
+.header__brand h1 {
+    color: #FFFFFF;
+    letter-spacing: 2px;
+}
+
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .header__datetime {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 16px;
 }
 
+.header__datetime time {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2196F3;
+}
+
+.header__datetime p {
+    color: #9FB3C8;
+}
+
+.btn {
+    background-color: transparent;
+    color: #2196F3;
+    border: 1px solid #2196F3;
+    border-radius: 24px;
+    padding: 8px 18px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn:hover:not(:disabled) {
+    background-color: #2196F3;
+    color: #07131F;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 /* =========================
-   MAIN
+   MAIN E ASSISTENTE
 ========================= */
 
 main {
     width: 100%;
-    min-height: 100vh;
-
+    flex: 1;
+    padding: 16px 24px 40px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-}
-
-#login-form {
-    background-color: #0D1B2A;
-    border: 1px solid #1E3A52;
-    border-radius: 15px;
-
-    padding: 40px;
-    width: 350px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
 }
 
 main h3 {
@@ -73,29 +119,226 @@ main h3 {
 }
 
 main p {
-    color: #808080;
+    color: #9FB3C8;
 }
 
 main span {
-    color: green;
+    color: #7ED957;
+}
+
+.assistant {
+    margin-top: 12px;
+    text-align: center;
+    max-width: 720px;
+}
+
+#assistant-message {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 500;
+    color: #E3F2FD;
 }
 
 /* =========================
-   ATLAS
+   CHAT E STATUS/ERRO
+   Estilos de histórico (#chat-history), bolhas e formulário (#chat-form).
 ========================= */
 
-.assistant {
-    margin-top: 100px;
-    text-align: center;
+.chat-section {
+    width: 100%;
+    max-width: 720px;
+    margin-top: 24px;
+    background-color: #0D1B2A;
+    border: 1px solid #1E3A52;
+    border-radius: 15px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
+
+.chat-history {
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 4px;
+}
+
+.chat-history:empty::before {
+    content: "Nenhuma mensagem nesta conversa ainda.";
+    color: #6E879E;
+    font-size: 15px;
+    text-align: center;
+    padding: 12px 0;
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.chat-message--user {
+    align-self: flex-end;
+    background-color: #153B5C;
+    border: 1px solid #2196F3;
+    color: #FFFFFF;
+}
+
+.chat-message--assistant {
+    align-self: flex-start;
+    background-color: #07131F;
+    border: 1px solid #1E3A52;
+    color: #E3F2FD;
+}
+
+.chat-message--clarification {
+    border-color: #FFB300;
+    background-color: #1A1D12;
+}
+
+.chat-message__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #7DB9E8;
+}
+
+.chat-message--user .chat-message__meta {
+    color: #BBE1FA;
+}
+
+.chat-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    background-color: rgba(255, 179, 0, 0.16);
+    border: 1px solid #FFB300;
+    color: #FFD54F;
+}
+
+.chat-message__text {
+    color: inherit;
+    font-size: 16px;
+}
+
+.status-indicator {
+    font-size: 15px;
+    font-weight: 600;
+    color: #64B5F6;
+}
+
+.error-banner {
+    background-color: rgba(244, 67, 54, 0.14);
+    border: 1px solid #EF5350;
+    color: #FFCDD2;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    background-color: #07131F;
+    color: #FFFFFF;
+    border: 1px solid #1E3A52;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    outline: none;
+}
+
+.chat-form input:focus {
+    border-color: #2196F3;
+}
+
+.chat-form input:disabled {
+    opacity: 0.6;
+}
+
+.chat-form button {
+    background-color: #2196F3;
+    color: #07131F;
+    border: 2px solid #2196F3;
+    border-radius: 10px;
+    padding: 0 22px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.chat-form button:hover:not(:disabled) {
+    background-color: transparent;
+    color: #2196F3;
+}
+
+.chat-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================
+   CONTROLE DE VOZ
+========================= */
 
 .voice-control {
-    margin-top: 30px;
+    margin-top: 22px;
 }
 
-.dashboard {
-    margin-top: 30px;
+section.voice-control button {
+    background-color: transparent;
+    color: #2196F3;
+    border: 2px solid #2196F3;
+    border-radius: 30px;
+    padding: 12px 30px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
+section.voice-control button:hover:not(:disabled),
+section.voice-control button.is-listening {
+    background-color: #2196F3;
+    color: #07131F;
+}
+
+section.voice-control button:disabled {
+    border-color: #3B556E;
+    color: #6E879E;
+    cursor: not-allowed;
+}
+
+/* =========================
+   DASHBOARD E CARDS
+========================= */
+
+.dashboard {
+    width: 100%;
+    max-width: 960px;
+    margin-top: 28px;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -106,51 +349,75 @@ main span {
     background-color: #0D1B2A;
     border: 1px solid #1E3A52;
     border-radius: 15px;
-
     padding: 20px;
-
-    width: 220px;
-    min-height: 120px;
-
+    width: 280px;
+    min-height: 140px;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-section.voice-control button {
-    background-color: transparent;
-    color: #2196F3;
-
-    border: 2px solid #2196F3;
-    border-radius: 30px;
-
-    padding: 12px 30px;
-
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 18px;
+.card time {
+    color: #64B5F6;
     font-weight: 600;
-
-    cursor: pointer;
-
-    transition: 0.3s;
 }
 
-section.voice-control button:hover {
-    background-color: #2196F3;
-    color: #07131F;
+.reminders-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.reminders-list__item {
+    background-color: #07131F;
+    border: 1px solid #1E3A52;
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+}
+
+.reminders-list__item--completed {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.reminders-list__time {
+    font-size: 12px;
+    color: #9FB3C8;
+}
+
+#music-player {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+#youtube-player,
+#youtube-player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
 }
 
 /* =========================
    LOGIN
+   Alinhado com frontend/login.html (.login-container / .login-card / .login-form)
 ========================= */
 
 .login-container {
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
+    margin: 0 auto;
     padding: 20px;
-
     min-height: 100vh;
-
     display: flex;
     justify-content: center;
     align-items: center;
@@ -158,28 +425,24 @@ section.voice-control button:hover {
 
 .login-card {
     width: 100%;
-
     background-color: #0D1B2A;
     border: 1px solid #1E3A52;
     border-radius: 15px;
-
-    padding: 40px;
-
+    padding: 36px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
 }
 
 .login-card h1 {
     color: #2196F3;
     text-align: center;
-
     font-size: 40px;
 }
 
 .login-card p {
     text-align: center;
-    margin-bottom: 10px;
+    color: #9FB3C8;
 }
 
 .login-form {
@@ -196,15 +459,11 @@ section.voice-control button:hover {
 .login-form input {
     background-color: #07131F;
     color: #FFFFFF;
-
     border: 1px solid #1E3A52;
     border-radius: 8px;
-
     padding: 12px;
-
     font-family: 'Rajdhani', sans-serif;
     font-size: 16px;
-
     outline: none;
 }
 
@@ -214,39 +473,112 @@ section.voice-control button:hover {
 
 .login-form button {
     margin-top: 10px;
-
     background-color: transparent;
     color: #2196F3;
-
     border: 2px solid #2196F3;
     border-radius: 30px;
-
     padding: 12px;
-
     font-family: 'Rajdhani', sans-serif;
     font-size: 18px;
     font-weight: 600;
-
     cursor: pointer;
-
     transition: 0.3s;
 }
 
-.login-form button:hover {
+.login-form button:hover:not(:disabled) {
     background-color: #2196F3;
     color: #07131F;
 }
 
-#music-player {
-    width: 100%;
-    max-width: 360px;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
+.login-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
-#youtube-player,
-#youtube-player iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
+.auth-switch {
+    text-align: center;
+    font-size: 15px;
+    color: #9FB3C8;
+}
+
+.auth-switch a {
+    color: #2196F3;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+.success-banner {
+    background-color: rgba(76, 175, 80, 0.14);
+    border: 1px solid #66BB6A;
+    color: #C8E6C9;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Regras de senha em tempo real em frontend/register.html */
+.password-rules {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    background-color: #07131F;
+    border: 1px solid #1E3A52;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.password-rules li {
+    color: #9FB3C8;
+    transition: color 0.2s;
+}
+
+.password-rules li::before {
+    content: "• ";
+}
+
+.password-rules li.rule--valid {
+    color: #66BB6A;
+}
+
+.password-rules li.rule--valid::before {
+    content: "✓ ";
+}
+
+.password-rules li.rule--invalid {
+    color: #EF9A9A;
+}
+
+.password-rules li.rule--invalid::before {
+    content: "✕ ";
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 768px) {
+    .header {
+        padding: 16px;
+        justify-content: center;
+    }
+
+    .chat-form {
+        flex-direction: column;
+    }
+
+    .chat-form button {
+        padding: 10px 18px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 360px;
+    }
 }

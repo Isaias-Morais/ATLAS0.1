@@ -11,7 +11,9 @@ def login_service(
     email: str,
     password: str
 ):
-    user = get_user_by_email(db, email)
+    # Normaliza o e-mail para corresponder ao formato persistido no cadastro (strip + lowercase).
+    normalized_email = email.strip().lower()
+    user = get_user_by_email(db, normalized_email)
 
     if user is None:
         raise HTTPException(

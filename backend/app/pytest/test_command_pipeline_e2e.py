@@ -85,7 +85,7 @@ def _create_user_and_login(
     client: TestClient,
     name: str,
     email: str,
-    password: str = "SenhaForte123",
+    password: str = "SenhaForte!123",
 ) -> tuple[dict, str]:
     create_resp = client.post(
         "/users/",

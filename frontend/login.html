@@ -1,43 +1,49 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <link
-            rel="stylesheet"
-            href="./css/style.css"
-    >
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Atlas</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
 
-<main>
+<!-- Tela de autenticação: envia credenciais via js/login.js -> js/auth.js (POST /auth/login) -->
+<main class="login-container">
+    <section class="login-card" aria-labelledby="login-title">
+        <h1 id="login-title">Atlas</h1>
+        <p>Entre para acessar seu assistente pessoal.</p>
 
-    <h1>Atlas</h1>
+        <!-- Banner de erro exibido sem uso de alert() quando o login falha -->
+        <div id="login-error" class="error-banner" role="alert" hidden></div>
 
-    <form id="login-form">
-
-        <label for="email">E-mail</label>
-        <input
+        <form id="login-form" class="login-form">
+            <label for="email">E-mail</label>
+            <input
                 type="email"
                 id="email"
                 placeholder="Digite seu e-mail"
+                autocomplete="email"
                 required
-        >
+            >
 
-        <label for="password">Senha</label>
-        <input
+            <label for="password">Senha</label>
+            <input
                 type="password"
                 id="password"
                 placeholder="Digite sua senha"
+                autocomplete="current-password"
                 required
-        >
+            >
 
-        <button type="submit">Entrar</button>
+            <button id="login-submit-button" type="submit">Entrar</button>
+        </form>
 
-    </form>
-
+        <p class="auth-switch">
+            Não tem conta? <a href="./register.html">Criar conta</a>
+        </p>
+    </section>
 </main>
 
 <script type="module" src="./js/login.js"></script>

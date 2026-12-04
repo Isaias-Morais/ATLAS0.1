@@ -41,3 +41,26 @@ JWT_ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("JWT_ACCESS_TOKEN_EXPIRE_MINUTES
 
 if JWT_ACCESS_TOKEN_EXPIRE_MINUTES <= 0:
     raise ValueError("JWT_ACCESS_TOKEN_EXPIRE_MINUTES deve ser maior que zero")
+
+# CORS / Origens permitidas para clientes frontend
+# Para liberar novas origens (domínio de produção, PWA, apps mobile/desktop ou novas portas locais),
+# defina a variável CORS_ALLOW_ORIGINS no .env com URLs separadas por vírgula (sem barra no final).
+_DEFAULT_CORS_ALLOW_ORIGINS = ",".join(
+    (
+        "http://localhost:63343",
+        "http://localhost:63344",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+        "http://localhost:8080",
+        "http://127.0.0.1:8080",
+    )
+)
+CORS_ALLOW_ORIGINS: list[str] = [
+    origin.strip()
+    for origin in os.getenv("CORS_ALLOW_ORIGINS", _DEFAULT_CORS_ALLOW_ORIGINS).split(",")
+    if origin.strip()
+]

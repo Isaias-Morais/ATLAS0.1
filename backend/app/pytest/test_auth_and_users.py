@@ -60,7 +60,7 @@ def _create_user_and_login(
     client: TestClient,
     name: str,
     email: str,
-    password: str = "SenhaForte123",
+    password: str = "SenhaForte!123",
 ) -> tuple[dict, str]:
     create_resp = client.post(
         "/users/",
@@ -126,7 +126,7 @@ def test_cadastro_email_duplicado_retorna_409(client: TestClient):
     _create_user_and_login(client, "Alice", "alice@example.com")
     resp = client.post(
         "/users/",
-        json={"name": "Alice 2", "email": "alice@example.com", "password": "OutraSenha123"},
+        json={"name": "Alice 2", "email": "alice@example.com", "password": "OutraSenha!123"},
     )
     assert resp.status_code == 409
 
@@ -186,3 +186,63 @@ def test_proprio_usuario_atualiza_valida_conflito_e_deleta_conta(client: TestCli
 
     get_after_delete = client.get(f"/users/{user_a['id']}", headers=headers_a)
     assert get_after_delete.status_code == 404
+
+
+@pytest.mark.parametrize(
+    "senha_fraca",
+    [
+        "",
+        "Curta!1",
+        "todasminusculas!1",
+        "TODASMAIUSCULAS!1",
+        "SemNumero!Aa",
+        "SemEspecial123",
+    ],
+)
+def test_cadastro_rejeita_senhas_fracas(client: TestClient, senha_fraca: str):
+    resp = client.post(
+        "/users/",
+        json={
+            "name": "Alice",
+            "email": "alice.fraca@example.com",
+            "password": senha_fraca,
+        },
+    )
+    assert resp.status_code == 422
+
+
+def test_cadastro_rejeita_nome_vazio_ou_espacos(client: TestClient):
+    resp = client.post(
+        "/users/",
+        json={
+            "name": "   ",
+            "email": "alice.nome@example.com",
+            "password": "SenhaForte!123",
+        },
+    )
+    assert resp.status_code == 422
+
+
+def test_cadastro_email_duplicado_com_variacao_maiusculas_e_espacos_retorna_409(
+    client: TestClient,
+):
+    _create_user_and_login(client, "Alice", "alice@example.com")
+    resp = client.post(
+        "/users/",
+        json={
+            "name": "Alice Duplicada",
+            "email": "  Alice@Example.COM  ",
+            "password": "OutraSenha!123",
+        },
+    )
+    assert resp.status_code == 409
+
+
+def test_login_aceita_email_com_variacao_maiusculas_e_espacos(client: TestClient):
+    _create_user_and_login(client, "Alice", "alice@example.com")
+    resp = client.post(
+        "/auth/login",
+        json={"email": "  ALICE@EXAMPLE.COM  ", "password": "SenhaForte!123"},
+    )
+    assert resp.status_code == 200
+    assert "access_token" in resp.json()
