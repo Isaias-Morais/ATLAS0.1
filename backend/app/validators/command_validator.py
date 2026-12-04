@@ -1,6 +1,12 @@
-from backend.app.schemas.command_scherma import CommandSchema, CreateReminderData, DeleteReminderData, \
-    UpdateReminderData, ListReminderData, MusicCommandData
-from backend.app.schemas.command_scherma import CreateReminderData,DeleteReminderData,UpdateReminderData,ListReminderData
+from backend.app.schemas.command_scherma import (
+    CommandSchema,
+    CreateReminderData,
+    DeleteReminderData,
+    ListReminderData,
+    MusicCommandData,
+    ReminderCommandData,
+    UpdateReminderData,
+)
 
 
 class CommandValidator:
@@ -11,15 +17,14 @@ class CommandValidator:
             ("lembrete", "deletar"): DeleteReminderData,
             ("lembrete", "atualizar"): UpdateReminderData,
             ("lembrete", "listar"): ListReminderData,
-            ("musica", "buscar"):MusicCommandData,
-            ("musica", "tocar"):MusicCommandData,
-            ("musica", "parar"):MusicCommandData
-            }
-
+            ("musica", "tocar"): MusicCommandData,
+        }
 
     def validate(self, command: CommandSchema) -> CommandSchema:
-        key = (command.type, command.action)
+        if command is None:
+            raise ValueError("Operação não possui schema de validação.")
 
+        key = (command.type, command.action)
         schema = self.schemas.get(key)
 
         if schema is None:
@@ -27,14 +32,25 @@ class CommandValidator:
 
         if command.data is None:
             data = {}
+        elif isinstance(command.data, dict):
+            data = {k: v for k, v in command.data.items() if v is not None}
         else:
             data = command.data.model_dump(exclude_none=True)
 
         validated_data = schema.model_validate(data)
 
+        if command.type == "musica":
+            typed_data = validated_data
+        elif isinstance(validated_data, ListReminderData):
+            typed_data = None
+        else:
+            typed_data = ReminderCommandData.model_validate(
+                validated_data.model_dump(exclude_none=True)
+            )
+
         return CommandSchema(
             type=command.type,
             action=command.action,
-            data=validated_data.model_dump(exclude_none=True) or None
+            data=typed_data,
         )
 

@@ -46,7 +46,7 @@ def test_listar_lembretes_sem_dados():
     assert resultado is not None
 
 
-def test_buscar_musica():
+def test_buscar_musica_nao_suportada():
     validator = CommandValidator()
 
     command = CommandSchema(
@@ -55,11 +55,8 @@ def test_buscar_musica():
         data=MusicCommandData(musica="Evidências")
     )
 
-    resultado = validator.validate(command)
-
-    assert resultado.type == "musica"
-    assert resultado.action == "buscar"
-    assert resultado.data.musica == "Evidências"
+    with pytest.raises(ValueError, match="Operação não possui schema de validação"):
+        validator.validate(command)
 
 
 def test_tocar_musica():
@@ -68,17 +65,18 @@ def test_tocar_musica():
     command = CommandSchema(
         type="musica",
         action="tocar",
-        data=MusicCommandData(musica="Evidências")
+        data=MusicCommandData(musica="  Evidências  ")
     )
 
     resultado = validator.validate(command)
 
     assert resultado.type == "musica"
     assert resultado.action == "tocar"
+    assert isinstance(resultado.data, MusicCommandData)
     assert resultado.data.musica == "Evidências"
 
 
-def test_parar_musica():
+def test_parar_musica_nao_suportada():
     validator = CommandValidator()
 
     command = CommandSchema(
@@ -87,8 +85,49 @@ def test_parar_musica():
         data=MusicCommandData(musica="Evidências")
     )
 
-    resultado = validator.validate(command)
+    with pytest.raises(ValueError, match="Operação não possui schema de validação"):
+        validator.validate(command)
 
-    assert resultado.type == "musica"
-    assert resultado.action == "parar"
-    assert resultado.data.musica == "Evidências"
+
+def test_tocar_musica_sem_dados_levanta_validation_error():
+    validator = CommandValidator()
+
+    with pytest.raises(ValidationError):
+        validator.validate(
+            CommandSchema(type="musica", action="tocar", data=None)
+        )
+
+    with pytest.raises(ValidationError):
+        validator.validate(
+            CommandSchema(type="musica", action="tocar", data=ReminderCommandData())
+        )
+
+    with pytest.raises(ValidationError):
+        MusicCommandData(musica="   ", artist="")
+
+
+def test_criar_lembrete_sem_campos_obrigatorios_levanta_validation_error():
+    validator = CommandValidator()
+
+    with pytest.raises(ValidationError):
+        validator.validate(
+            CommandSchema(type="lembrete", action="criar", data=None)
+        )
+
+    with pytest.raises(ValidationError):
+        validator.validate(
+            CommandSchema(
+                type="lembrete",
+                action="criar",
+                data=ReminderCommandData(title="Estudar"),
+            )
+        )
+
+    with pytest.raises(ValidationError):
+        validator.validate(
+            CommandSchema(
+                type="lembrete",
+                action="criar",
+                data=ReminderCommandData(remind_at="2026-12-04T10:00:00"),
+            )
+        )

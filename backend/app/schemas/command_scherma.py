@@ -1,5 +1,7 @@
-from pydantic import BaseModel , model_validator
 from datetime import datetime
+from typing import Any, Literal
+
+from pydantic import BaseModel, model_validator
 
 
 class ReminderCommandData(BaseModel):
@@ -14,6 +16,33 @@ class ReminderCommandData(BaseModel):
 class MusicCommandData(BaseModel):
     musica: str | None = None
     artist: str | None = None
+
+    @model_validator(mode="after")
+    def validar_musica(self):
+        self.musica = self.musica.strip() if self.musica is not None else None
+        self.artist = self.artist.strip() if self.artist is not None else None
+
+        if self.musica == "":
+            self.musica = None
+        if self.artist == "":
+            self.artist = None
+
+        if not self.musica and not self.artist:
+            raise ValueError("Informe o nome da música ou do artista.")
+
+        return self
+
+
+class MusicIdData(BaseModel):
+    video_id: str
+
+
+class CommandResponse(BaseModel):
+    tipo: Literal["conversa", "clarification", "lembrete", "musica"]
+    acao: str | None = None
+    mensagem: str
+    dados: Any = None
+    musica_id: MusicIdData | None = None
 
 
 
