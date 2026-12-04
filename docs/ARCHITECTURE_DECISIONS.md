@@ -28,22 +28,19 @@ A migração entre ambas deverá ocorrer progressivamente, mediante decisões e 
 
 ### Componentes identificados
 
-- Routes.
-- Services.
-- Repositories.
-- Models.
+- Routes (`/auth`, `/users`, `/reminders`, `/commands`, `/conversations`, `/memories`).
+- Services (incluindo `AIService`, `ConversationService` e `MemoryService`).
+- Repositories (usuários, lembretes, conversas e memórias).
+- Models (`User`, `Reminder`, `Conversation`, `ConversationMessage`, `UserMemory`).
 - Schemas.
+- Security (`auth`, `jwt`, `password`, `privacy`).
 - Interpreter.
-- Dispatcher.
-- AIService.
-- AIRouter.
-- AI Providers.
+- CommandValidator e Dispatcher.
+- AIRouter, PromptBuilder e AI Providers.
 
 ### Fluxo de comandos identificado
 
-Frontend → API → Interpreter → Dispatcher → Services → Persistência ou integração externa.
-
-A participação da camada de IA nesse fluxo ainda precisa ser confirmada.
+Frontend → API (`/commands/`) → Interpreter → (fallback: AIService com histórico recente + memórias relevantes + contexto temporal) → CommandValidator → Dispatcher → Services → Persistência ou integração externa.
 
 ## 3. Arquitetura futura: ATLAS Target Architecture
 
@@ -224,6 +221,14 @@ Estado: POSSIBILIDADE FUTURA.
 
 Considerado para workflows duráveis, checkpoints e aprovações.
 
+### ADR-012: Continuidade de conversa, memória básica e privacidade (Fase 4 — ATLAS0.1)
+Estado: APROVADA E IMPLEMENTADA NO ATLAS0.1 (04/12/2026).
+
+Preservando `ADR-001` e `ADR-002` (sem antecipar `Orchestrator`, `Planner` ou `pgvector` do `ATLAS` futuro), o `ATLAS0.1` adota:
+- **Continuidade de conversa por `conversation_id`:** sessões identificadas por UUID nas tabelas `conversations` e `conversation_messages`, mantendo `awaiting_clarification` e enviando ao `AIService` apenas o histórico recente da própria conversa limitado por `CONVERSATION_HISTORY_LIMIT` (`12`) e `CONVERSATION_HISTORY_MAX_CHARS` (`4000`).
+- **Memória básica estruturada:** persistência relacional em `user_memories` (`UserMemory`) com extração determinística simples, `memory_key`, `expires_at` e recuperação por relevância lexical + recência limitada a `MEMORY_MAX_ITEMS_IN_PROMPT` (`5`). A busca semântica vetorial via `pgvector` (`ADR-008`) permanece como evolução futura do `ATLAS`.
+- **Controles de privacidade:** ownership estrito por `user_id` (`403`/`404`), filtro anti-segredos e sanitização em `backend/app/security/privacy.py` (`contains_sensitive_secret` / `sanitize_for_history`), modo privado (`private_mode` / `save_memory=False`, que não persiste turnos nem injeta memórias) e rotas explícitas de consulta e exclusão pelo usuário (`/conversations` e `/memories`).
+
 ## 6. Segurança e execução
 
 A arquitetura futura deverá possuir:
@@ -237,7 +242,7 @@ A arquitetura futura deverá possuir:
 
 ## 7. Decisões ainda pendentes
 
-- Estratégia definitiva de memória.
+- Estratégia definitiva de memória semântica de longo prazo (`pgvector`, sumarização e retenção avançada).
 - Contrato entre Orchestrator e Interpreter.
 - Modelo de execução de agentes.
 - Seleção definitiva de frameworks.

@@ -197,12 +197,15 @@ def test_brain_conversas_e_perguntas_nao_acionam_dispatcher(
     resp = client.post("/commands/", headers=headers, json={"text": mensagem_usuario})
 
     assert resp.status_code == 200
-    assert resp.json() == {
+    resp_body = resp.json()
+    assert isinstance(resp_body["conversation_id"], str) and resp_body["conversation_id"]
+    assert resp_body == {
         "tipo": "conversa",
         "acao": None,
         "mensagem": resposta_ia,
         "dados": None,
         "musica_id": None,
+        "conversation_id": resp_body["conversation_id"],
     }
     assert spies["validator_calls"] == 0
     assert spies["dispatcher_calls"] == 0
@@ -356,12 +359,15 @@ def test_brain_lembretes_completos_via_ai_service_real(
         json={"text": "Pode apagar esse lembrete"},
     )
     assert resp_delete.status_code == 200
-    assert resp_delete.json() == {
+    delete_body = resp_delete.json()
+    assert isinstance(delete_body["conversation_id"], str) and delete_body["conversation_id"]
+    assert delete_body == {
         "tipo": "lembrete",
         "acao": "deletar",
         "mensagem": "Lembrete removido com sucesso.",
         "dados": {"reminder_id": reminder_id},
         "musica_id": None,
+        "conversation_id": delete_body["conversation_id"],
     }
     assert spies["validator_calls"] == 4
     assert spies["dispatcher_calls"] == 4
@@ -424,14 +430,17 @@ def test_brain_musica_via_ai_service_real_com_artista_e_somente_artista(
         json={"text": "Coloca Tempo Perdido do Legião Urbana"},
     )
     assert resp1.status_code == 200
-    assert resp1.json() == {
+    body1 = resp1.json()
+    assert isinstance(body1["conversation_id"], str) and body1["conversation_id"]
+    assert body1 == {
         "tipo": "musica",
         "acao": "tocar",
         "mensagem": "Tocando Tempo Perdido.",
         "dados": {"video_id": "yt_vid_999"},
         "musica_id": {"video_id": "yt_vid_999"},
+        "conversation_id": body1["conversation_id"],
     }
-    assert "None!" not in resp1.json()["mensagem"]
+    assert "None!" not in body1["mensagem"]
 
     resp2 = client.post(
         "/commands/",
@@ -439,14 +448,17 @@ def test_brain_musica_via_ai_service_real_com_artista_e_somente_artista(
         json={"text": "Quero ouvir algo de Legião Urbana"},
     )
     assert resp2.status_code == 200
-    assert resp2.json() == {
+    body2 = resp2.json()
+    assert isinstance(body2["conversation_id"], str) and body2["conversation_id"]
+    assert body2 == {
         "tipo": "musica",
         "acao": "tocar",
         "mensagem": "Tocando Legião Urbana.",
         "dados": {"video_id": "yt_vid_999"},
         "musica_id": {"video_id": "yt_vid_999"},
+        "conversation_id": body2["conversation_id"],
     }
-    assert "None!" not in resp2.json()["mensagem"]
+    assert "None!" not in body2["mensagem"]
     assert fake_music.calls == [
         ("Tempo Perdido", "Legião Urbana"),
         (None, "Legião Urbana"),
@@ -489,12 +501,15 @@ def test_brain_incompletos_e_ambiguidades_retornam_clarification_sem_dispatcher(
     resp = client.post("/commands/", headers=headers, json={"text": mensagem_usuario})
 
     assert resp.status_code == 200
-    assert resp.json() == {
+    clarif_body = resp.json()
+    assert isinstance(clarif_body["conversation_id"], str) and clarif_body["conversation_id"]
+    assert clarif_body == {
         "tipo": "clarification",
         "acao": None,
         "mensagem": pergunta_ia,
         "dados": None,
         "musica_id": None,
+        "conversation_id": clarif_body["conversation_id"],
     }
     assert spies["validator_calls"] == 0
     assert spies["dispatcher_calls"] == 0

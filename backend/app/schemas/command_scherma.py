@@ -43,6 +43,7 @@ class CommandResponse(BaseModel):
     mensagem: str
     dados: Any = None
     musica_id: MusicIdData | None = None
+    conversation_id: str | None = None
 
 
 
@@ -55,7 +56,9 @@ class CommandSchema(BaseModel):
 
 
 class CommandRequest(BaseModel):
-    text:str
+    text: str
+    conversation_id: str | None = None
+    save_memory: bool = True
 
 #lista Lembrete
 class ListReminderData(BaseModel):

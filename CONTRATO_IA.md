@@ -79,6 +79,8 @@ Regras:
 - Não presumir informações que o usuário não forneceu.
 - Considerar o contexto das mensagens anteriores quando disponível.
 
+Quando o prompt incluir a seção `Histórico recente da conversa:` (especialmente após uma resposta anterior do tipo `clarification`) e/ou `Memórias relevantes do usuário:`, a IA deve combinar a intenção pendente da mensagem anterior com a resposta complementar atual do usuário para montar a `action` completa (por exemplo, unir o assunto informado antes com a data/horário informados agora). Não ignore o histórico recente em solicitações de continuação, e ao mesmo tempo não misture pedidos antigos já concluídos ou assuntos sem relação com a mensagem atual.
+
 Exemplo:
 
 Usuário: "Me lembra de estudar Python."
@@ -299,7 +301,7 @@ O fluxo de processamento deve respeitar as seguintes responsabilidades:
 - Encaminhar mensagens não reconhecidas para a IA.
 
 **AIService**
-- Construir o contexto da solicitação.
+- Construir o contexto da solicitação (instruções, contexto temporal atual e, quando fornecidos pelo backend, os blocos `Memórias relevantes do usuário:` e `Histórico recente da conversa:` para continuidade multi-turno e resolução de `clarification`).
 - Enviar as instruções e a mensagem ao provider.
 - Processar a resposta recebida.
 

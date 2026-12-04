@@ -203,12 +203,14 @@ def test_pipeline_completo_lembretes_criar_listar_atualizar_deletar(
     )
     assert delete_resp.status_code == 200
     delete_body = delete_resp.json()
+    assert isinstance(delete_body["conversation_id"], str) and delete_body["conversation_id"]
     assert delete_body == {
         "tipo": "lembrete",
         "acao": "deletar",
         "mensagem": "Lembrete removido com sucesso.",
         "dados": {"reminder_id": reminder_id},
         "musica_id": None,
+        "conversation_id": delete_body["conversation_id"],
     }
 
     # 5. Confirmar lista vazia após exclusão
@@ -218,12 +220,15 @@ def test_pipeline_completo_lembretes_criar_listar_atualizar_deletar(
         json={"text": "listar lembretes"},
     )
     assert list_after.status_code == 200
-    assert list_after.json() == {
+    list_after_body = list_after.json()
+    assert isinstance(list_after_body["conversation_id"], str) and list_after_body["conversation_id"]
+    assert list_after_body == {
         "tipo": "lembrete",
         "acao": "listar",
         "mensagem": "Nenhum lembrete encontrado.",
         "dados": [],
         "musica_id": None,
+        "conversation_id": list_after_body["conversation_id"],
     }
 
 
@@ -275,12 +280,14 @@ def test_pipeline_musica_tocar_por_musica_e_somente_artista(
     )
     assert resp_artist.status_code == 200
     body_artist = resp_artist.json()
+    assert isinstance(body_artist["conversation_id"], str) and body_artist["conversation_id"]
     assert body_artist == {
         "tipo": "musica",
         "acao": "tocar",
         "mensagem": "Tocando Legião Urbana.",
         "dados": {"video_id": "vid_123"},
         "musica_id": {"video_id": "vid_123"},
+        "conversation_id": body_artist["conversation_id"],
     }
     assert "None!" not in body_artist["mensagem"]
     assert fake_music.calls == [

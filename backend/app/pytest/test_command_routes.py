@@ -73,6 +73,7 @@ def test_command_conversation(client, monkeypatch):
         "mensagem": "Olá! Como posso ajudar?",
         "dados": None,
         "musica_id": None,
+        "conversation_id": None,
     }
 
 
@@ -104,6 +105,7 @@ def test_command_clarification(client, monkeypatch):
         "mensagem": "Qual horário você deseja?",
         "dados": None,
         "musica_id": None,
+        "conversation_id": None,
     }
 
 
@@ -153,6 +155,7 @@ def test_command_action(client, monkeypatch):
         "mensagem": "Nenhum lembrete encontrado.",
         "dados": [],
         "musica_id": None,
+        "conversation_id": None,
     }
 
 
@@ -288,6 +291,7 @@ def test_interpreter_priority_over_ai(client, monkeypatch):
         "mensagem": "Lembrete 'estudar Python' criado com sucesso.",
         "dados": {"id": 1, "title": "estudar Python"},
         "musica_id": None,
+        "conversation_id": None,
     }
 
 
