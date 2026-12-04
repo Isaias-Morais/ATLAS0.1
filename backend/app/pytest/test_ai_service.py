@@ -1,3 +1,6 @@
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 import pytest
 
 from backend.app.ai.prompt_builder import AgenteSnapshot
@@ -20,6 +23,7 @@ class CapturingFakeProvider(FakeAIProvider):
     """Fake que também guarda o prompt recebido, para verificar a combinação."""
 
     def __init__(self):
+        super().__init__()
         self.received_prompt = None
 
     async def generate(self, prompt: str) -> str:
@@ -32,8 +36,15 @@ async def test_ai_service():
     fake = CapturingFakeProvider()
     parser = IAResponseParser()
     prompt_builder = FakePromptBuilder("Você é o ATLAS.")
+    relogio_fixo = datetime(2026, 12, 3, 20, 30, 0, tzinfo=ZoneInfo("America/Sao_Paulo"))
 
-    ai = AIService(provider=fake, paser=parser, prompt_builder=prompt_builder)
+    ai = AIService(
+        provider=fake,
+        paser=parser,
+        prompt_builder=prompt_builder,
+        timezone_name="America/Sao_Paulo",
+        clock=lambda: relogio_fixo,
+    )
     resultado = await ai.generate("oi")
 
     # comportamento atual (inalterado)
@@ -41,7 +52,13 @@ async def test_ai_service():
     assert resultado.message == "Olá! Como posso ajudar?"
     assert resultado.command is None
 
-    # novo: instruções do snapshot + mensagem do usuário foram combinadas
+    # instruções do snapshot + contexto temporal + mensagem do usuário combinados
     assert fake.received_prompt == (
-        "Instruções do Atlas:\n\nVocê é o ATLAS.\n\nMensagem do usuário:\n\noi"
+        "Instruções do Atlas:\n\nVocê é o ATLAS.\n\n"
+        "Contexto temporal atual:\n"
+        "- Data atual: 2026-12-03 (quinta-feira)\n"
+        "- Horário atual: 20:30:00\n"
+        "- Data e hora ISO: 2026-12-03T20:30:00-03:00\n"
+        "- Fuso horário: America/Sao_Paulo\n\n"
+        "Mensagem do usuário:\n\noi"
     )

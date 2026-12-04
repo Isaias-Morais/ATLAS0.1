@@ -277,10 +277,12 @@ Caminho-base do repositório: `C:\Users\isaia\PycharmProjects\ATLAS0.1`.
 
 ### IA
 
+- `backend/app/ai/exceptions.py` — hierarquia de exceções da camada de IA (`AIError`, `AIConfigurationError`, `AIAuthenticationError`, `AIRateLimitError`, `AITimeoutError`, `AIProviderUnavailableError`, `AIInvalidResponseError`).
+- `backend/app/ai/temporal_context.py` — construção de contexto temporal (data, dia da semana, hora, ISO e fuso horário via `TIMEZONE`).
 - `backend/app/ai/providers/base.py`, `gemini.py`, `fake.py`, `parser.py` — provedores e parser.
 - `backend/app/ai/router.py` — seletor de provedor.
 - `backend/app/ai/prompt_builder.py` — carregamento e cache de prompt.
-- `backend/app/services/ai_service.py` — coordenação geração/parsing.
+- `backend/app/services/ai_service.py` — coordenação geração/parsing e injeção de instruções completas + contexto temporal.
 
 ### Frontend
 
@@ -298,6 +300,7 @@ Caminho-base do repositório: `C:\Users\isaia\PycharmProjects\ATLAS0.1`.
 - `backend/app/pytest/test_auth_and_users.py`
 - `backend/app/pytest/test_command_validator.py`
 - `backend/app/pytest/test_dependencies.py`
+- `backend/app/pytest/test_gemini_error_handling.py`
 - `backend/app/pytest/test_gemini_provider.py`
 - `backend/app/pytest/test_parse_conversation.py`
 - `backend/app/pytest/test_prompt_builder.py`
@@ -342,12 +345,16 @@ Esta seção registra a atualização incremental realizada em **03/12/2026** so
 2. **Contrato formal de IA (`3df21c5`):** `CONTRATO_IA.md` v1.0 definiu o schema de saída JSON e operações permitidas (`lembrete` e `musica/tocar`).
 3. **`PromptBuilder` multi-documento com cache TTL/mtime e hash SHA-256 (`3df21c5`, `ad71b3e`, `6c8a000`):** lê `AGENT.md` e `CONTRATO_IA.md`, gera `AgenteSnapshot` imutável e injeta no `AIService`.
 4. **Roteamento de provedores em `dependencies.py` (`756884d`):** `get_ai_service()` usa `AIRouter` com `DEFAULT_AI_PROVIDER`.
-5. **Centralização parcial de configuração (`4abc7ca` + 03/12/2026):** `backend/app/config/config.py` centraliza variáveis de YouTube, Gemini, banco de dados e, desde 03/12/2026, `JWT_SECRET_KEY`, `JWT_ALGORITHM` e `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` (padrão `10080` minutos = 7 dias).
-6. **Controle de acesso/ownership em `/users`, expiração de JWT e `.env.example` (03/12/2026):**
+5. **Centralização parcial de configuração (`4abc7ca` + 03/12/2026):** `backend/app/config/config.py` centraliza variáveis de YouTube, banco de dados, JWT (`JWT_SECRET_KEY`, `JWT_ALGORITHM`, `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` = `10080` min / 7 dias) e IA (`GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_SECONDS`, `DEFAULT_AI_PROVIDER`, `TIMEZONE`).
+6. **Controle de acesso/ownership em `/users`, expiração de JWT e `.env.example` (03/12/2026 — commit `be180ae`):**
    - `backend/app/routes/user_routes.py` e `backend/app/services/user_service.py`: `GET /users/{user_id}`, `GET /users/`, `PUT /users/{user_id}` e `DELETE /users/{user_id}` agora exigem `Depends(get_current_user_id)` e ownership (`403 Forbidden` para acesso cruzado; `GET /users/` retorna apenas o próprio usuário autenticado); `POST /users/` e `PUT /users/{user_id}` tratam e-mail duplicado com `409 Conflict`.
    - `backend/app/security/jwt.py` e `backend/app/security/auth.py`: reativada claim `exp` (padrão 7 dias, configurável via `JWT_ACCESS_TOKEN_EXPIRE_MINUTES`) + `iat`, e `jwt.decode` passa a exigir `options={"require": ["exp", "sub"]}`.
-   - `.env.example`: criado na raiz com placeholders sem valores secretos.
-7. **Frontend:** nenhuma alteração implementada pós-auditoria (`frontend/` permanece inalterado desde 27/11/2026).
+   - `.env.example`: criado na raiz com placeholders sem valores secretos (atualizado com `GEMINI_MODEL` e `GEMINI_TIMEOUT_SECONDS`).
+7. **Fase 1 — Finalização da integração da IA (03/12/2026 — alterações locais pendentes de commit):**
+   - **Instruções completas e cache preservado no `AIService`:** `backend/app/core/dependencies.py` passa a reutilizar uma instância compartilhada `_PROMPT_BUILDER = PromptBuilder("AGENT.md", "CONTRATO_IA.md")`; `backend/app/ai/prompt_builder.py` removeu o import interno morto `_gaos` e passou a rejeitar lista vazia de arquivos ou documentos vazios; `AIService.generate()` valida `snapshot.instructions` antes de consultar o provedor.
+   - **Tratamento de erros da Gemini e mapeamento HTTP:** criado `backend/app/ai/exceptions.py`; `GeminiAIProvider` (`backend/app/ai/providers/gemini.py`) passou a aceitar `GEMINI_MODEL` e `GEMINI_TIMEOUT_SECONDS` configuráveis, aplicar `asyncio.wait_for(..., timeout=...)`, solicitar `response_mime_type="application/json"` via `GenerateContentConfig`, mapear `APIError` (`401`/`403` -> `AIAuthenticationError`, `429` -> `AIRateLimitError`, demais -> `AIProviderUnavailableError`), timeout -> `AITimeoutError`, falhas de rede -> `AIProviderUnavailableError` e resposta vazia -> `AIInvalidResponseError`; `AIService` converte `json.JSONDecodeError`/`ValidationError` do parser em `AIInvalidResponseError`; `backend/app/routes/command_routes.py` mapeia essas exceções para HTTP `504`, `429`, `502` e `503`.
+   - **Contexto temporal (`CONTRATO_IA.md` §5.5):** criado `backend/app/ai/temporal_context.py` (`build_temporal_context`), usando `TIMEZONE` de `config.py` (`America/Sao_Paulo`, com fallback para `UTC` se inválido) e injetado no prompt do `AIService` com data (`YYYY-MM-DD`), dia da semana em português, horário atual, ISO 8601 com offset e fuso horário.
+8. **Frontend:** nenhuma alteração implementada pós-auditoria (`frontend/` permanece inalterado desde 27/11/2026).
 
 ### 15.3 Reconciliação dos achados da auditoria anterior (`AUD-01`..`AUD-18`)
 
@@ -356,39 +363,39 @@ Esta seção registra a atualização incremental realizada em **03/12/2026** so
 | `AUD-01` | `connection.py` passa `DATABASE_URL` ao `create_engine` sem validação | **Continua pendente** | `connection.py` importa de `config.py`, mas ainda não valida `None`/formato antes de `create_engine`. |
 | `AUD-02` | `Base.metadata.create_all` no startup; sem migrações | **Continua pendente** | `main.py` mantém `create_all` no evento `startup`; sem Alembic. |
 | `AUD-03` | Token duplicado entre `sessionStorage` e `localStorage` no frontend | **Continua pendente** | `frontend/js/{auth,login,api}.js` inalterados e ainda com `console.log` de JWT. |
-| `AUD-04` | Subsistema de IA isolado; falta especificar falhas, fallback e modo offline | **Parcialmente resolvido** | Integrado a `POST /commands/` + `CONTRATO_IA.md`; ainda sem timeout/retry, tratamento de `JSONDecodeError`, fallback ou modo offline. |
+| `AUD-04` | Subsistema de IA isolado; falta especificar falhas, fallback e modo offline | **Parcialmente resolvido** | Integrado a `POST /commands/` + `CONTRATO_IA.md` + tratamento de erros/timeout/JSON (`504`/`429`/`502`/`503`) + contexto temporal; ainda sem retry automático, fallback entre múltiplos provedores e modo offline completo. |
 | `AUD-05` | CORS fixo para duas origens locais em `main.py` | **Continua pendente** | `allow_origins=["http://localhost:63343","http://localhost:63344"]` segue hardcoded. |
 | `AUD-06` | URL base da API hardcoded em `frontend/js/api.js` e `auth.js` | **Continua pendente** | `http://127.0.0.1:8000` fixo em `api.js` e `auth.js`. |
 | `AUD-07` | Retorno do backend pouco integrado à interface e síntese de voz | **Continua pendente** | `api.js` só reage a `tipo === "musica"`; `voice.js` não verbaliza retornos e cards HTML seguem estáticos. |
 | `AUD-08` | Race condition no player YouTube (`frontend/js/music.js`) | **Continua pendente** | `tocarMusica` pode executar antes de `onReady` / definição de `onYouTubeIframeAPIReady`. |
-| `AUD-09` | `AIRouter` usa `print`; import interno não usado em `prompt_builder.py` | **Continua pendente** | `router.py` mantém `print(provider)` e `prompt_builder.py` mantém `from google.genai._gaos.types.agents import agent`. |
+| `AUD-09` | `AIRouter` usa `print`; import interno não usado em `prompt_builder.py` | **Parcialmente resolvido** | Import interno `_gaos` removido de `prompt_builder.py` (e `import os` morto removido de `gemini.py`); `router.py` e `interpreter.py` ainda mantêm `print()`. |
 | `AUD-10` | Typo `command_scherma.py` e testes em `backend/app/pytest/` | **Parcialmente resolvido** | Novos testes `test_*.py` coletáveis da raiz; typo `command_scherma.py`, pasta `pytest/` e `teste_provide_youtube.py` seguem abertos. |
-| `AUD-11` | Configuração e criação de dependências distribuídas | **Parcialmente resolvido** | `config.py` agora centraliza banco, IA, YouTube e JWT (`JWT_SECRET_KEY`, `JWT_ACCESS_TOKEN_EXPIRE_MINUTES`); porém `TIMEZONE`/`DB_ECHO` seguem ociosos, `command_routes.py` instancia dependências no módulo e falta validação tipada no startup. |
+| `AUD-11` | Configuração e criação de dependências distribuídas | **Parcialmente resolvido** | `config.py` centraliza banco, YouTube, JWT e IA (`TIMEZONE`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_SECONDS` ativos) e `dependencies.py` compartilha `_PROMPT_BUILDER`; porém `DB_ECHO` segue ocioso, `command_routes.py` instancia dependências no módulo e falta validação tipada unificada no startup. |
 | `AUD-12` | Política de sessão, proteção de PII e matriz de auth/autorização | **Parcialmente resolvido** | `/users` protegido com JWT + ownership + `409`, `exp` obrigatório reativado (7 dias) e coberto em `test_auth_and_users.py`; ainda faltam testes de `/reminders`, entropia mínima de `JWT_SECRET_KEY`, política de senha forte, revogação e rate limiting. |
 | `AUD-13` | Tratamento de erros e logging sem padrão global | **Continua pendente** | Sem exception handlers globais ou logger estruturado; `print` permanece em `interpreter.py` e `router.py`. |
 | `AUD-14` | Consolidação `interpreter -> validator -> dispatcher -> services` e repositórios | **Parcialmente resolvido** | Fluxo unificado em `command_routes.py`; `CommandValidator` aceita `musica/buscar` e `musica/parar` sem suporte no `Dispatcher`, e `update_reminder_service`/`reminder_repository` quebram em atualização parcial. |
 | `AUD-15` | Seleção configurável de provedores, `gemini-3.8-flash`, `FakeAIProvider` e fallback | **Parcialmente resolvido** | `AIRouter` conectado em `dependencies.py`, mas `GeminiAIProvider()` é instanciado antes do roteamento, apenas `"gemini"` é registrado e não há fallback automático. |
-| `AUD-16` | Nenhum teste executado anteriormente; lacunas de cobertura e ausência de CI | **Parcialmente resolvido** | Suíte isolada executada e aprovada (**33 passed**); porém sem CI e sem cobertura para `Interpreter`, `Dispatcher`, `/reminders`, frontend e `test_command_routes.py` isolado. |
+| `AUD-16` | Nenhum teste executado anteriormente; lacunas de cobertura e ausência de CI | **Parcialmente resolvido** | Suíte isolada executada e aprovada (**59 passed**, incluindo `/auth`, `/users`, contexto temporal e tratamento de erros da Gemini); porém sem CI e sem cobertura para `Interpreter`, `Dispatcher`, `/reminders`, frontend e `test_command_routes.py` isolado. |
 | `AUD-17` | `README.md` desatualizado e separação `ATLAS0.1` vs `ATLAS` | **Parcialmente resolvido** | Criados `AGENTS.md`, `CONTRATO_IA.md` e `docs/*`; `README.md` e `docs/ROADMAP.md` seguem defasados. |
 | `AUD-18` | Questões abertas da Seção 12 | **Parcialmente resolvido** | `CONTRATO_IA.md` definiu o papel da IA (`conversation`/`clarification`/`action`); seguem abertas memória multi-turno, hospedagem, evolução do frontend e degradação sem IA/DB/YouTube. |
 
 ### 15.4 Novos problemas identificados (ainda pendentes)
 
 1. **[ALTO — Backend] Bugs na atualização de lembretes:** `reminder_service.py` (`if not completed: completed = reminder.completed`) impede desmarcar `completed=False`, e `reminder_repository.py` (`update_reminder`) sobrescreve campos obrigatórios quando chegam como `None`.
-2. **[ALTO — IA / Segurança] Resiliência, JSON Schema e Prompt Injection:** `GeminiAIProvider` não define timeout, retry, `system_instruction` separado nem `response_mime_type="application/json"`; `command_routes.py` não captura `json.JSONDecodeError` nem falhas de SDK (HTTP 500) e executa ações destrutivas (`lembrete/deletar`) geradas pela IA sem confirmação técnica.
-3. **[ALTO — IA] Quebra do contrato temporal e conversacional (`CONTRATO_IA.md` §3.2 e §5.5):** `AIService.generate()` não injeta data/hora/`TIMEZONE` no prompt e é stateless (sem suporte a `clarification` multi-turno).
+2. **[ALTO — IA / Segurança] Separação `system_instruction`, confirmação técnica e retry:** `GeminiAIProvider` já conta com timeout, tratamento tipado de erros e `response_mime_type="application/json"`, mas o prompt ainda combina instruções e entrada do usuário em texto único (sem `system_instruction` separado nem `response_schema`), sem retry automático (`tenacity`) e `command_routes.py` executa ações destrutivas (`lembrete/deletar`) geradas pela IA sem confirmação técnica.
+3. **[ALTO — IA] Conversa stateless sem `clarification` multi-turno:** o contexto temporal (`CONTRATO_IA.md` §5.5) agora é injetado em `AIService.generate()`, mas a camada de IA continua stateless (sem histórico de sessão para sustentar `clarification` multi-turno — `CONTRATO_IA.md` §3.2).
 4. **[ALTO — Frontend ↔ Backend] Contratos e tratamento HTTP:** `frontend/js/api.js` ignora payloads `conversa`, `clarification`, `lembrete` e `{status: "error"}` do `Dispatcher`, não checa `response.ok` e `auth.js` deixa `iniciar()` vazio (enviando `"Bearer null"` quando não autenticado).
 5. **[ALTO — QA] Regressão no `Interpreter` e acoplamento de `test_command_routes.py`:** `Interpreter` ficou sem testes após a remoção de `teste_command.py`, e `test_command_routes.py` usa `TestClient(app)` disparando `create_all` contra o banco real.
-6. **[MÉDIO — Arquitetura / IA] Cache do `PromptBuilder` anulado por request:** `command_routes.py` chama `get_ai_service()` por requisição, recriando `PromptBuilder` e `GeminiAIProvider` a cada chamada.
+6. **[MÉDIO — Arquitetura / IA] Instanciação prematura de `GeminiAIProvider` em `get_ai_service()`:** `dependencies.py` instancia `GeminiAIProvider()` por request antes de consultar `AIRouter.select_provider(DEFAULT_AI_PROVIDER)`, impedindo seleção real de outros provedores sem `GEMINI_API_KEY`.
 7. **[MÉDIO — Backend] Bug na regex de horário do `Interpreter` e bloqueio de event loop:** `re.search(r"\d{1,2}(:\d{1,2})?", texto)` captura números do título antes da hora; `async def execute_command` executa SQLAlchemy e `requests.get` síncronos no event loop; `YouTubeProvider` não valida `raise_for_status()` nem `items[0]`.
 8. **[MÉDIO — Frontend] Defeitos de UI/HTML/CSS:** card de **Alarme** órfão em `index.html`, tags de fechamento duplicadas em `index.html`, `css{@import ...}` inválido em `style.css:1`, seletores desalinhados em `login.html`, `#listen-button` sem listener, `login.js` importando `api.js` (acionando `music.js` na tela de login) e `voice.js` sem feature detection.
-9. **[MÉDIO/BAIXO — Segurança / Higiene] Endurecimento e modernização:** validar força mínima de senha em `UserCreate`, entropia mínima de `JWT_SECRET_KEY`, rate limiting em `/auth/login` e `/commands/`, headers HTTP de segurança, substituição de `datetime.utcnow` e `@app.on_event("startup")` (`lifespan`), e remoção de campos/imports mortos e typos (`paser`, `command_scherma.py`, `ReminderResponse.remind_at` duplicado).
+9. **[MÉDIO/BAIXO — Segurança / Higiene] Endurecimento e modernização:** validar força mínima de senha em `UserCreate`, entropia mínima de `JWT_SECRET_KEY`, rate limiting em `/auth/login` e `/commands/`, headers HTTP de segurança, substituição de `datetime.utcnow` e `@app.on_event("startup")` (`lifespan`), e remoção de campos mortos e typos (`paser`, `command_scherma.py`, `ReminderResponse.remind_at` duplicado).
 
 ### 15.5 Resultado objetivo dos testes (03/12/2026)
 
-- **Suíte segura executada (11 arquivos isolados, utilizando SQLite em memória para `/auth` e `/users`):**
-  `.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider -v backend/app/pytest/test_auth_and_users.py backend/app/pytest/test_ai_integration.py backend/app/pytest/test_ai_interpretation_schema.py backend/app/pytest/test_ai_router.py backend/app/pytest/test_ai_service.py backend/app/pytest/test_ai_service_prompt_flow.py backend/app/pytest/test_command_validator.py backend/app/pytest/test_dependencies.py backend/app/pytest/test_fake.py backend/app/pytest/test_parse_conversation.py backend/app/pytest/test_prompt_builder.py`
-  - **Resultado observado:** **33 passed, 0 failed, 0 skipped, 0 errors** em `4.76s` (`pytest 9.2.0`, `Python 3.13.17`).
+- **Suíte segura executada (12 arquivos isolados, utilizando SQLite em memória para `/auth` e `/users` e mocks para `GeminiAIProvider` e `/commands/`):**
+  `.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider -v backend/app/pytest/test_gemini_error_handling.py backend/app/pytest/test_auth_and_users.py backend/app/pytest/test_ai_integration.py backend/app/pytest/test_ai_interpretation_schema.py backend/app/pytest/test_ai_router.py backend/app/pytest/test_ai_service.py backend/app/pytest/test_ai_service_prompt_flow.py backend/app/pytest/test_command_validator.py backend/app/pytest/test_dependencies.py backend/app/pytest/test_fake.py backend/app/pytest/test_parse_conversation.py backend/app/pytest/test_prompt_builder.py`
+  - **Resultado observado:** **59 passed, 0 failed, 0 skipped, 0 errors** em `3.49s` (`pytest 9.2.0`, `Python 3.13.17`).
 - **Escopo NÃO executado (para proteger ambiente/credenciais):**
   - `backend/app/pytest/test_command_routes.py` (6 testes): `with TestClient(app)` aciona `startup` (`Base.metadata.create_all(bind=engine)`) contra `DATABASE_URL` real.
   - `backend/app/pytest/test_gemini_provider.py` (1 teste): consome API externa real do Gemini.
@@ -403,7 +410,7 @@ Esta seção registra a atualização incremental realizada em **03/12/2026** so
 ### 15.7 Backlog priorizado e próximas missões sugeridas
 
 - **P0 — Imediato:** Rotação das credenciais antigas pelo proprietário; `Settings` tipado + validação no `lifespan` (`AUD-01`, `AUD-05`, `AUD-11`); desacoplamento de `create_all` para isolar `test_command_routes.py` e cobrir `/reminders` (`AUD-16`).
-- **P1 — Estabilização Backend & IA:** Corrigir atualização parcial de lembretes e regex de horário do `Interpreter`; endurecer `GeminiAIProvider`/`AIService` (timeout, retry, `system_instruction`, JSON schema, `TIMEZONE`, tratamento de `JSONDecodeError`, confirmação para deleções); singleton de `PromptBuilder` e factory lazy em `dependencies.py`; alinhar `CommandValidator` <-> `Dispatcher` <-> `CONTRATO_IA.md`; restaurar testes de `Interpreter` e `Dispatcher`.
+- **P1 — Estabilização Backend & IA:** Corrigir atualização parcial de lembretes e regex de horário do `Interpreter`; adicionar `system_instruction` + `response_schema`, retry automático (`tenacity`) e confirmação para deleções via IA; factory lazy em `dependencies.py`; alinhar `CommandValidator` <-> `Dispatcher` <-> `CONTRATO_IA.md`; restaurar testes de `Interpreter` e `Dispatcher`.
 - **P1/P2 — Saneamento Frontend:** Unificar token de sessão (`AUD-03`), remover `console.log` de JWT, validar `response.ok`, implementar guarda `GET /auth/me`, integrar `conversa`/`clarification`/lembretes na UI e em `voice.js`, corrigir race condition de `music.js` e defeitos de `index.html`/`login.html`/`style.css`.
 - **P2/P3 — Infraestrutura, Higiene e Evolução `ATLAS`:** Migrações Alembic (`AUD-02`), CI, padronização de `tests/` + `pytest.ini`, headers/rate limiting/força de senha, atualização de `README.md`/`ROADMAP.md` e definição de memória multi-turno (`AUD-18`).
 

@@ -8,8 +8,13 @@ YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")
 
 # Inteligência Artificial
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_TIMEOUT_SECONDS = float(os.getenv("GEMINI_TIMEOUT_SECONDS", "30"))
 DEFAULT_AI_PROVIDER = os.getenv("DEFAULT_AI_PROVIDER", "gemini")
 TIMEZONE = os.getenv("TIMEZONE", "America/Sao_Paulo")
+
+if GEMINI_TIMEOUT_SECONDS <= 0:
+    raise ValueError("GEMINI_TIMEOUT_SECONDS deve ser maior que zero")
 
 # Banco de dados
 DATABASE_URL = os.getenv("DATABASE_URL")

@@ -3,6 +3,15 @@ from sqlalchemy.orm import Session
 from pydantic import ValidationError
 
 # Importações internas do projeto (dependências, banco, serviços, validações e autenticação)
+from backend.app.ai.exceptions import (
+    AIAuthenticationError,
+    AIConfigurationError,
+    AIError,
+    AIInvalidResponseError,
+    AIProviderUnavailableError,
+    AIRateLimitError,
+    AITimeoutError,
+)
 from backend.app.core.dependencies import get_music_service, get_ai_service
 from backend.app.database.connection import get_db
 from backend.app.dispatcher.dispatcher import Dispatcher
@@ -71,6 +80,36 @@ async def execute_command(
         raise HTTPException(
             status_code=422,
             detail=e.errors()
+        )
+
+    # Captura falhas da camada de IA com mapeamento HTTP apropriado
+    except AITimeoutError as e:
+        raise HTTPException(
+            status_code=504,
+            detail=str(e)
+        )
+
+    except AIRateLimitError as e:
+        raise HTTPException(
+            status_code=429,
+            detail=str(e)
+        )
+
+    except AIInvalidResponseError as e:
+        raise HTTPException(
+            status_code=502,
+            detail=str(e)
+        )
+
+    except (
+        AIConfigurationError,
+        AIAuthenticationError,
+        AIProviderUnavailableError,
+        AIError,
+    ) as e:
+        raise HTTPException(
+            status_code=503,
+            detail=str(e)
         )
 
     # Captura erros de regra de negócio/valores inválidos e retorna erro HTTP 400

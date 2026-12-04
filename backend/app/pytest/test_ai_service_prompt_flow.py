@@ -10,6 +10,8 @@ PromptBuilder, para que o teste não apenas repita a lógica que está testando.
 """
 
 import os
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -21,6 +23,7 @@ from backend.app.services.ai_service import AIService
 
 DOCUMENTOS = ("AGENT.md", "CONTRATO_IA.md")
 MENSAGEM_USUARIO = "Quais lembretes eu tenho para amanhã?"
+RELOGIO_FIXO = datetime(2026, 12, 3, 20, 30, 0, tzinfo=ZoneInfo("America/Sao_Paulo"))
 
 
 def ler_documento(nome_arquivo: str) -> str:
@@ -41,6 +44,8 @@ def ai_service(fake_provider):
         provider=fake_provider,
         paser=IAResponseParser(),
         prompt_builder=PromptBuilder(*DOCUMENTOS),
+        timezone_name="America/Sao_Paulo",
+        clock=lambda: RELOGIO_FIXO,
     )
 
 
@@ -89,13 +94,33 @@ async def test_prompt_recebido_corresponde_exatamente_a_estrutura_esperada(
     instrucoes_esperadas = "\n\n---\n\n".join(
         f"# Documento: {nome}\n\n{ler_documento(nome)}" for nome in DOCUMENTOS
     )
-    # AIService: instruções + mensagem do usuário
+    contexto_temporal_esperado = (
+        "Contexto temporal atual:\n"
+        "- Data atual: 2026-12-03 (quinta-feira)\n"
+        "- Horário atual: 20:30:00\n"
+        "- Data e hora ISO: 2026-12-03T20:30:00-03:00\n"
+        "- Fuso horário: America/Sao_Paulo"
+    )
+    # AIService: instruções + contexto temporal + mensagem do usuário
     prompt_esperado = (
         f"Instruções do Atlas:\n\n{instrucoes_esperadas}\n\n"
+        f"{contexto_temporal_esperado}\n\n"
         f"Mensagem do usuário:\n\n{MENSAGEM_USUARIO}"
     )
 
     assert fake_provider.last_prompt == prompt_esperado
+
+
+@pytest.mark.asyncio
+async def test_prompt_inclui_contexto_temporal_completo(ai_service, fake_provider):
+    await ai_service.generate(MENSAGEM_USUARIO)
+
+    prompt_recebido = fake_provider.last_prompt
+    assert "Contexto temporal atual:" in prompt_recebido
+    assert "2026-12-03 (quinta-feira)" in prompt_recebido
+    assert "20:30:00" in prompt_recebido
+    assert "2026-12-03T20:30:00-03:00" in prompt_recebido
+    assert "America/Sao_Paulo" in prompt_recebido
 
 
 @pytest.mark.asyncio

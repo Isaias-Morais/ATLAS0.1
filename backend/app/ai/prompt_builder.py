@@ -3,13 +3,13 @@ import os
 import time
 from dataclasses import dataclass
 
-from google.genai._gaos.types.agents import agent
-
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 
 class PromptBuilder:
     def __init__(self, *nomes_arquivos):
+        if not nomes_arquivos:
+            raise ValueError("PromptBuilder exige ao menos um arquivo de instruções.")
         self.nomes_arquivos = nomes_arquivos
         self.cache = {}
 
@@ -45,6 +45,9 @@ class PromptBuilder:
         # Se é a primeira vez ou se o arquivo foi editado, lê o conteúdo atualizado do disco
         with open(caminho, "r", encoding="utf-8") as f:
             conteudo = f.read()
+
+        if not conteudo.strip():
+            raise ValueError(f"Arquivo de instruções '{nome_arquivo}' está vazio.")
 
         # Salva no cache a tupla: (texto do arquivo, hora da checagem, data de modificação do arquivo)
         self.cache[nome_arquivo] = (conteudo, agora, mtime_atual)

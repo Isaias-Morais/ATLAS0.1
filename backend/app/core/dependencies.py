@@ -11,6 +11,10 @@ from backend.app.services.ai_service import AIService
 from backend.app.services.music_service import MusicService
 
 
+_PROMPT_DOCUMENTS = ("AGENT.md", "CONTRATO_IA.md")
+_PROMPT_BUILDER = PromptBuilder(*_PROMPT_DOCUMENTS)
+
+
 def get_music_service():
     """Cria e retorna o serviço de música já conectado à API do YouTube."""
     provider = YouTubeProvider(YOUTUBE_API_KEY)  # Inicializa o cliente do YouTube com a chave de API
@@ -31,13 +35,12 @@ def get_ai_service():
         raise ValueError(f"Provedor de IA '{DEFAULT_AI_PROVIDER}' não encontrado.")
 
     ai_response = IAResponseParser()                                 # Configura o parser para tratar as respostas da IA
-    prompt_builder = PromptBuilder("AGENT.md", "CONTRATO_IA.md")     # Carrega os arquivos base de instruções/regras da IA
 
-    # Monta o serviço principal unindo o provedor selecionado, o parser e o construtor de prompts
+    # Monta o serviço principal unindo o provedor selecionado, o parser e o construtor de prompts compartilhado
     ai_service = AIService(
         provider=selected_provider,
         paser=ai_response,
-        prompt_builder=prompt_builder,
+        prompt_builder=_PROMPT_BUILDER,
     )
 
     return ai_service
