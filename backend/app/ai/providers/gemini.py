@@ -17,6 +17,7 @@ from backend.app.ai.exceptions import (
 from backend.app.ai.providers.base import BaseAIProvider
 from backend.app.config.config import (
     GEMINI_API_KEY,
+    GEMINI_FALLBACK_MODELS,
     GEMINI_MODEL,
     GEMINI_TIMEOUT_SECONDS,
 )
@@ -34,6 +35,7 @@ class GeminiAIProvider(BaseAIProvider):
         model: str | None = None,
         timeout: float | None = None,
         client=None,
+        fallback_models: tuple[str, ...] | list[str] | None = None,
     ):
         if client is not None:
             self.client = client
@@ -46,16 +48,19 @@ class GeminiAIProvider(BaseAIProvider):
             # Cria o cliente oficial do Google usando a chave
             self.client = genai.Client(api_key=resolved_key)
 
-        # Define versão do modelo e timeout configuráveis
+        # Define versão do modelo, fallbacks e timeout configuráveis
         self.model = model or GEMINI_MODEL
+        raw_fallbacks = GEMINI_FALLBACK_MODELS if fallback_models is None else fallback_models
+        self.fallback_models = tuple(
+            m for m in dict.fromkeys(raw_fallbacks) if m and m != self.model
+        )
         self.timeout = timeout if timeout is not None else GEMINI_TIMEOUT_SECONDS
 
-    # Envia o prompt para o Gemini de forma assíncrona e devolve o texto
-    async def generate(self, prompt: str) -> str:
+    async def _call_model(self, model_name: str, prompt: str) -> str:
         try:
             response = await asyncio.wait_for(
                 self.client.aio.models.generate_content(
-                    model=self.model,
+                    model=model_name,
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         response_mime_type="application/json",
@@ -64,7 +69,7 @@ class GeminiAIProvider(BaseAIProvider):
                 timeout=self.timeout,
             )
         except (asyncio.TimeoutError, TimeoutError) as e:
-            logger.warning("Timeout (%ss) ao chamar Gemini (%s).", self.timeout, self.model)
+            logger.warning("Timeout (%ss) ao chamar Gemini (%s).", self.timeout, model_name)
             raise AITimeoutError("Tempo limite excedido ao consultar o provedor Gemini.") from e
         except genai_errors.APIError as e:
             code = getattr(e, "code", None)
@@ -96,3 +101,21 @@ class GeminiAIProvider(BaseAIProvider):
             raise AIInvalidResponseError("O Gemini retornou uma resposta vazia.")
 
         return text
+
+    # Envia o prompt para o Gemini de forma assíncrona (com fallback automático de modelo)
+    async def generate(self, prompt: str) -> str:
+        candidates = (self.model, *self.fallback_models)
+
+        for idx, model_name in enumerate(candidates):
+            try:
+                return await self._call_model(model_name, prompt)
+            except (AITimeoutError, AIRateLimitError, AIProviderUnavailableError) as e:
+                if idx + 1 >= len(candidates):
+                    raise
+                next_model = candidates[idx + 1]
+                logger.warning(
+                    "Modelo '%s' falhou (%s); tentando fallback '%s'.",
+                    model_name,
+                    type(e).__name__,
+                    next_model,
+                )

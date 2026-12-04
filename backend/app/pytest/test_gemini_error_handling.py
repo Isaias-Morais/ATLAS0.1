@@ -251,3 +251,76 @@ def test_command_routes_mapeia_erros_ia_para_http(monkeypatch, exc, expected_sta
 
     assert response.status_code == expected_status
     assert response.json()["detail"] == str(exc)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure_mode", ["503", "429", "timeout"])
+async def test_gemini_provider_usa_fallback_quando_modelo_principal_falha(failure_mode):
+    called_models = []
+
+    async def handler(**kwargs):
+        model_name = kwargs["model"]
+        called_models.append(model_name)
+        if model_name == "gemini-principal":
+            if failure_mode == "503":
+                raise genai_errors.APIError(503, {"error": {"message": "indisponivel"}})
+            if failure_mode == "429":
+                raise genai_errors.APIError(429, {"error": {"message": "cota"}})
+            await asyncio.sleep(0.2)
+        return SimpleNamespace(text='{"type": "conversation", "message": "Ok via fallback", "command": null}')
+
+    client, _ = _make_fake_client(handler)
+    provider = GeminiAIProvider(
+        client=client,
+        model="gemini-principal",
+        fallback_models=["gemini-fallback"],
+        timeout=0.05,
+    )
+
+    resposta = await provider.generate("teste")
+    assert "Ok via fallback" in resposta
+    assert called_models == ["gemini-principal", "gemini-fallback"]
+
+
+@pytest.mark.asyncio
+async def test_gemini_provider_nao_usa_fallback_em_erro_de_autenticacao():
+    called_models = []
+
+    async def handler(**kwargs):
+        called_models.append(kwargs["model"])
+        raise genai_errors.APIError(401, {"error": {"message": "chave invalida"}})
+
+    client, _ = _make_fake_client(handler)
+    provider = GeminiAIProvider(
+        client=client,
+        model="gemini-principal",
+        fallback_models=["gemini-fallback"],
+        timeout=5.0,
+    )
+
+    with pytest.raises(AIAuthenticationError):
+        await provider.generate("teste")
+
+    assert called_models == ["gemini-principal"]
+
+
+@pytest.mark.asyncio
+async def test_gemini_provider_propaga_erro_quando_principal_e_fallback_falham():
+    called_models = []
+
+    async def handler(**kwargs):
+        called_models.append(kwargs["model"])
+        raise genai_errors.APIError(503, {"error": {"message": "fora do ar"}})
+
+    client, _ = _make_fake_client(handler)
+    provider = GeminiAIProvider(
+        client=client,
+        model="gemini-principal",
+        fallback_models=["gemini-fallback"],
+        timeout=5.0,
+    )
+
+    with pytest.raises(AIProviderUnavailableError):
+        await provider.generate("teste")
+
+    assert called_models == ["gemini-principal", "gemini-fallback"]
