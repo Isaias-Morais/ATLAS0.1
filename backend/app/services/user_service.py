@@ -1,13 +1,24 @@
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from fastapi import HTTPException
+from fastapi import HTTPException, status
 from backend.app.models.user import User
-from backend.app.repositories.user_repository import (create_user,
-                                                      get_user_by_id,
-                                                      get_all_users,
-                                                      update_user,
-                                                      delete_user
-                                                      )
+from backend.app.repositories.user_repository import (
+    create_user,
+    get_user_by_id,
+    get_user_by_email,
+    update_user,
+    delete_user,
+)
 from backend.app.security.password import hash_password
+
+
+def _ensure_user_ownership(user_id: int, current_user_id: int) -> None:
+    """Garante que o usuário autenticado só acesse ou altere a própria conta."""
+    if user_id != current_user_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Acesso negado a recursos de outro usuário",
+        )
 
 
 def create_user_service(
@@ -16,6 +27,12 @@ def create_user_service(
     email: str,
     password: str
 ):
+    if get_user_by_email(db, email) is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email já cadastrado",
+        )
+
     hashed_password = hash_password(password)
 
     user = User(
@@ -24,10 +41,19 @@ def create_user_service(
         password_hash=hashed_password
     )
 
-    return create_user(db, user)
+    try:
+        return create_user(db, user)
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email já cadastrado",
+        )
 
 
-def get_user_service(db: Session, user_id: int):
+def get_user_service(db: Session, user_id: int, current_user_id: int):
+    _ensure_user_ownership(user_id, current_user_id)
+
     user = get_user_by_id(db, user_id)
 
     if user is None:
@@ -39,16 +65,28 @@ def get_user_service(db: Session, user_id: int):
     return user
 
 
-def get_all_users_service(db: Session):
-    return get_all_users(db)
+def get_all_users_service(db: Session, current_user_id: int):
+    """Retorna apenas o próprio usuário autenticado para evitar exposição de PII."""
+    user = get_user_by_id(db, current_user_id)
+
+    if user is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Usuário não encontrado"
+        )
+
+    return [user]
 
 
 def update_user_service(
         db: Session,
         user_id: int,
+        current_user_id: int,
         name: str,
         email: str
 ):
+    _ensure_user_ownership(user_id, current_user_id)
+
     user = get_user_by_id(db, user_id)
 
     if user is None:
@@ -57,15 +95,31 @@ def update_user_service(
             detail="Usuário não encontrado"
         )
 
-    return update_user(
-        db=db,
-        user=user,
-        name=name,
-        email=email
-    )
+    existing_user = get_user_by_email(db, email)
+    if existing_user is not None and existing_user.id != user.id:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email já cadastrado",
+        )
+
+    try:
+        return update_user(
+            db=db,
+            user=user,
+            name=name,
+            email=email
+        )
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email já cadastrado",
+        )
 
 
-def delete_user_service(db: Session, user_id: int):
+def delete_user_service(db: Session, user_id: int, current_user_id: int):
+    _ensure_user_ownership(user_id, current_user_id)
+
     user = get_user_by_id(db, user_id)
 
     if user is None:

@@ -17,7 +17,8 @@ def get_current_user_id(
         payload = jwt.decode(
             token,
             SECRET_KEY,
-            algorithms=[ALGORITHM]
+            algorithms=[ALGORITHM],
+            options={"require": ["exp", "sub"]},
         )
 
         user_id = payload.get("sub")
