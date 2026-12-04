@@ -73,11 +73,33 @@
         </form>
     </section>
 
-    <!-- Controle de voz (Web Speech API): conectado em js/voice.js -->
-    <section class="voice-control">
-        <button id="listen-button" type="button">
+    <!-- Controle de voz (STT via Web Speech API + getUserMedia): gerenciado em js/voice.js e js/script.js -->
+    <section class="voice-control" aria-label="Controle de voz">
+        <button id="listen-button" type="button" aria-pressed="false">
             Pronto para ouvir
         </button>
+
+        <p id="voice-status" class="voice-status" aria-live="polite">
+            Pronto para ouvir
+        </p>
+
+        <div id="voice-transcript-box" class="voice-transcript-box">
+            <p id="voice-transcript" class="voice-transcript" aria-live="polite">
+                Nenhuma fala capturada ainda.
+            </p>
+        </div>
+
+        <div id="voice-error" class="voice-error error-banner" role="alert" hidden></div>
+
+        <div class="voice-options">
+            <label class="voice-auto-send-label" for="voice-auto-send">
+                <input id="voice-auto-send" type="checkbox" checked>
+                Enviar automaticamente após reconhecer
+            </label>
+            <button id="voice-send-button" class="btn btn--secondary" type="button" hidden disabled>
+                Enviar transcrição
+            </button>
+        </div>
     </section>
 
     <!-- Dashboard de cards: para adicionar novos módulos visuais, crie um <article class="card"> aqui -->

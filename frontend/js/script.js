@@ -23,7 +23,11 @@ import { tocarMusica } from "./music.js";
 import {
     falar,
     inicializarVoz,
-    setOnVoiceCommandHandler
+    pararVoz,
+    setOnVoiceCommandHandler,
+    setOnVoiceError,
+    setOnVoiceStateChange,
+    setOnVoiceTranscriptChange
 } from "./voice.js";
 
 let currentConversationId = localStorage.getItem(CONVERSATION_STORAGE_KEY);
@@ -42,6 +46,12 @@ function obterElementos() {
         sendButton: document.getElementById("send-button"),
         newConversationButton: document.getElementById("new-conversation-button"),
         logoutButton: document.getElementById("logout-button"),
+        listenButton: document.getElementById("listen-button"),
+        voiceStatus: document.getElementById("voice-status"),
+        voiceTranscript: document.getElementById("voice-transcript"),
+        voiceError: document.getElementById("voice-error"),
+        voiceAutoSend: document.getElementById("voice-auto-send"),
+        voiceSendButton: document.getElementById("voice-send-button"),
         reminderText: document.getElementById("reminder-text"),
         reminderTime: document.getElementById("reminder-time"),
         remindersList: document.getElementById("reminders-list")
@@ -84,6 +94,43 @@ function exibirErro(elementos, mensagem) {
     elementos.errorBanner.hidden = false;
 }
 
+function exibirErroVoz(elementos, mensagem) {
+    if (!elementos.voiceError) return;
+    if (!mensagem) {
+        elementos.voiceError.textContent = "";
+        elementos.voiceError.hidden = true;
+        return;
+    }
+    elementos.voiceError.textContent = mensagem;
+    elementos.voiceError.hidden = false;
+}
+
+function atualizarBotaoEnvioVoz(elementos) {
+    if (!elementos.voiceSendButton) return;
+    const autoEnviar = Boolean(elementos.voiceAutoSend?.checked);
+    const temTexto = Boolean(elementos.messageInput?.value.trim());
+
+    elementos.voiceSendButton.hidden = autoEnviar || !temTexto;
+    elementos.voiceSendButton.disabled = autoEnviar || !temTexto || enviandoComando;
+}
+
+function atualizarTranscricaoVoz(elementos, { text, isFinal }) {
+    if (elementos.voiceTranscript) {
+        elementos.voiceTranscript.textContent = text || "Nenhuma fala capturada ainda.";
+        elementos.voiceTranscript.classList.toggle(
+            "voice-transcript--interim",
+            Boolean(text) && !isFinal
+        );
+    }
+
+    // Quando o envio automático está desligado, preenche o campo para revisão manual antes do envio.
+    if (isFinal && text && !elementos.voiceAutoSend?.checked && elementos.messageInput) {
+        elementos.messageInput.value = text;
+        atualizarBotaoEnvioVoz(elementos);
+        elementos.messageInput.focus();
+    }
+}
+
 function limparErro(elementos) {
     if (!elementos.errorBanner) return;
     elementos.errorBanner.textContent = "";
@@ -101,6 +148,7 @@ function definirCarregamento(elementos, carregando) {
     if (elementos.messageInput) {
         elementos.messageInput.disabled = carregando;
     }
+    atualizarBotaoEnvioVoz(elementos);
 }
 
 /**
@@ -149,6 +197,7 @@ function salvarConversationId(conversationId) {
 }
 
 function limparConversaAtual(elementos) {
+    pararVoz();
     currentConversationId = null;
     clearConversationId();
     if (elementos.chatHistory) {
@@ -157,6 +206,12 @@ function limparConversaAtual(elementos) {
     if (elementos.assistantMessage) {
         elementos.assistantMessage.textContent = "Como posso ajudar?";
     }
+    if (elementos.messageInput) {
+        elementos.messageInput.value = "";
+    }
+    atualizarTranscricaoVoz(elementos, { text: "", isFinal: true });
+    exibirErroVoz(elementos, "");
+    atualizarBotaoEnvioVoz(elementos);
     limparErro(elementos);
 }
 
@@ -330,7 +385,33 @@ async function inicializarAplicacao() {
             if (!texto) return;
 
             elementos.messageInput.value = "";
+            atualizarBotaoEnvioVoz(elementos);
             await processarComandoUsuario(elementos, texto, { viaVoz: false });
+        });
+    }
+
+    if (elementos.messageInput) {
+        elementos.messageInput.addEventListener("input", () => {
+            atualizarBotaoEnvioVoz(elementos);
+        });
+    }
+
+    if (elementos.voiceAutoSend) {
+        elementos.voiceAutoSend.addEventListener("change", () => {
+            atualizarBotaoEnvioVoz(elementos);
+        });
+    }
+
+    if (elementos.voiceSendButton) {
+        elementos.voiceSendButton.addEventListener("click", async () => {
+            if (!elementos.messageInput || enviandoComando) return;
+
+            const texto = elementos.messageInput.value.trim();
+            if (!texto) return;
+
+            elementos.messageInput.value = "";
+            atualizarBotaoEnvioVoz(elementos);
+            await processarComandoUsuario(elementos, texto, { viaVoz: true });
         });
     }
 
@@ -345,14 +426,41 @@ async function inicializarAplicacao() {
 
     if (elementos.logoutButton) {
         elementos.logoutButton.addEventListener("click", () => {
+            pararVoz();
             logout();
         });
     }
 
+    setOnVoiceStateChange((estado) => {
+        if (elementos.voiceStatus && estado?.statusText) {
+            elementos.voiceStatus.textContent = estado.statusText;
+        }
+        if (estado?.requestingPermission || estado?.listening) {
+            exibirErroVoz(elementos, "");
+        }
+    });
+
+    setOnVoiceError((mensagem) => {
+        exibirErroVoz(elementos, mensagem);
+    });
+
+    setOnVoiceTranscriptChange((transcricao) => {
+        atualizarTranscricaoVoz(elementos, transcricao);
+    });
+
     setOnVoiceCommandHandler(async (textoVoz) => {
+        if (!elementos.voiceAutoSend?.checked) {
+            return;
+        }
+        if (enviandoComando) {
+            exibirErroVoz(elementos, "Aguarde a resposta atual terminar antes de enviar novo comando.");
+            return;
+        }
         await processarComandoUsuario(elementos, textoVoz, { viaVoz: true });
     });
+
     inicializarVoz();
+    atualizarBotaoEnvioVoz(elementos);
 
     await Promise.all([
         carregarHistoricoConversa(elementos),
