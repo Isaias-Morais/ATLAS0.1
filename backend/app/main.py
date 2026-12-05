@@ -1,5 +1,9 @@
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from backend.app.config.config import CORS_ALLOW_ORIGINS
 from backend.app.database.base import Base
 from backend.app.database.connection import engine
@@ -13,6 +17,8 @@ from backend.app.routes.auth_routes import router as auth_router
 from backend.app.routes.command_routes import router as command_router
 from backend.app.routes.conversation_routes import router as conversation_router
 from backend.app.routes.memory_routes import router as memory_router
+
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 
 app = FastAPI()
 
@@ -46,3 +52,28 @@ app.include_router(memory_router)
 @app.get("/")
 def root():
     return {"message": "ATLAS ONLINE"}
+
+
+def mount_frontend(target_app: FastAPI) -> None:
+    """Serve o frontend estático em /app no mesmo servidor da API.
+
+    Permite expor frontend e backend em um único túnel HTTPS (ex.: cloudflared) sem depender de CORS
+    entre origens distintas, preservando a rota raiz GET / da API.
+    """
+    if not FRONTEND_DIR.is_dir():
+        return
+
+    @target_app.get("/app", include_in_schema=False)
+    def redirect_frontend_root():
+        # Redirecionamento relativo preserva o esquema HTTPS atrás de túneis/proxies
+        # e garante resolução correta de ./js/, ./css/ e ./login.html sob /app/.
+        return RedirectResponse(url="/app/", status_code=307)
+
+    target_app.mount(
+        "/app",
+        StaticFiles(directory=str(FRONTEND_DIR), html=True),
+        name="frontend",
+    )
+
+
+mount_frontend(app)

@@ -1,18 +1,39 @@
 // ============================================================================
 // MÓDULO DE AUTENTICAÇÃO E SESSÃO (frontend/js/auth.js)
 // Onde mexer:
-// - URL base da API: altere o fallback em `API_BASE_URL` ou defina
+// - URL base da API: ajuste `resolverApiBaseUrl()` ou defina
 //   `window.ATLAS_API_URL` / `localStorage.setItem("atlasApiUrl", "...")`.
 // - Chaves de armazenamento: `TOKEN_STORAGE_KEY` e `CONVERSATION_STORAGE_KEY`.
-// - Fluxo de sessão: `fazerLogin`, `verificarSessao` (`GET /auth/me`) e `logout`.
+// - Fluxo de sessão: `fazerLogin`, `fazerCadastro`, `verificarSessao` (`GET /auth/me`) e `logout`.
 // ============================================================================
 
-const rawApiBaseUrl =
-    window.ATLAS_API_URL ||
-    localStorage.getItem("atlasApiUrl") ||
-    "http://127.0.0.1:8000";
+/**
+ * Resolve a URL base da API seguindo a ordem de prioridade:
+ * 1. Override explícito global (`window.ATLAS_API_URL`).
+ * 2. Override salvo localmente (`localStorage.getItem("atlasApiUrl")`).
+ * 3. Mesma origem automática quando servido pelo FastAPI em `/app` ou `/app/`
+ *    (ideal para 1 túnel HTTPS único como cloudflared, sem problemas de CORS).
+ * 4. Fallback local padrão (`http://127.0.0.1:8000`) para servidores estáticos separados.
+ */
+function resolverApiBaseUrl() {
+    if (window.ATLAS_API_URL) {
+        return String(window.ATLAS_API_URL).replace(/\/+$/, "");
+    }
 
-export const API_BASE_URL = rawApiBaseUrl.replace(/\/+$/, "");
+    const urlSalva = localStorage.getItem("atlasApiUrl");
+    if (urlSalva) {
+        return urlSalva.replace(/\/+$/, "");
+    }
+
+    const pathname = window.location?.pathname || "";
+    if (pathname === "/app" || pathname.startsWith("/app/")) {
+        return String(window.location.origin || "").replace(/\/+$/, "");
+    }
+
+    return "http://127.0.0.1:8000";
+}
+
+export const API_BASE_URL = resolverApiBaseUrl();
 
 // Estratégia única de armazenamento de sessão no cliente (evita duplicação sessionStorage vs localStorage).
 export const TOKEN_STORAGE_KEY = "accessToken";

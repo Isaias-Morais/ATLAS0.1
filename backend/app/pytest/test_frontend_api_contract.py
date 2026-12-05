@@ -20,6 +20,7 @@ from backend.app.ai.providers.parser import IAResponseParser
 from backend.app.config.config import CORS_ALLOW_ORIGINS
 from backend.app.database.base import Base
 from backend.app.database.connection import get_db
+from backend.app.main import mount_frontend
 from backend.app.models.conversation import Conversation, ConversationMessage  # noqa: F401
 from backend.app.models.memory import UserMemory  # noqa: F401
 from backend.app.models.reminder import Reminder  # noqa: F401
@@ -87,6 +88,7 @@ def client(monkeypatch: pytest.MonkeyPatch):
     test_app.include_router(conversation_router)
     test_app.include_router(memory_router)
     test_app.include_router(reminder_router)
+    mount_frontend(test_app)
 
     def override_get_db():
         db = TestingSessionLocal()
@@ -270,3 +272,25 @@ def test_contrato_completo_fluxo_frontend_auth_commands_lembretes_historico_e_er
     err_resp = client.post("/commands/", headers=headers, json={"text": "Olá Atlas"})
     assert err_resp.status_code == 503
     assert err_resp.json()["detail"] == "Provedor de IA temporariamente indisponível."
+
+
+def test_mount_frontend_em_app_serve_paginas_e_deteccao_same_origin(client: TestClient):
+    redirect_resp = client.get("/app", follow_redirects=False)
+    assert redirect_resp.status_code == 307
+    assert redirect_resp.headers.get("location") == "/app/"
+
+    index_resp = client.get("/app/")
+    assert index_resp.status_code == 200
+    assert "Atlas" in index_resp.text
+    assert 'id="chat-form"' in index_resp.text
+
+    login_resp = client.get("/app/login.html")
+    assert login_resp.status_code == 200
+
+    register_resp = client.get("/app/register.html")
+    assert register_resp.status_code == 200
+
+    auth_js_resp = client.get("/app/js/auth.js")
+    assert auth_js_resp.status_code == 200
+    assert "resolverApiBaseUrl" in auth_js_resp.text
+    assert '"/app/"' in auth_js_resp.text
